@@ -23,6 +23,26 @@ html {
   color-scheme: dark;
 }
 
+/* Light theme — overrides the dark tokens above when <html data-theme="light">. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #1b1f27;
+  --color-ink-dim: #565d6b;
+  --color-ink-faint: #99a1b0;
+  --color-base: #ffffff;
+  --color-surface: #f3f5f9;
+  --color-line: #e3e7ee;
+  --color-accent: #4f63d2;
+  --color-accent-soft: #d4dbf6;
+}
+
+/* Smooth the swap between themes. */
+body {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
 body {
   margin: 0;
   background-color: var(--color-base);
