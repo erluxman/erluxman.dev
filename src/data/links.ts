@@ -28,6 +28,12 @@ export const PROJECTS: LinkItem[] = [
     hint: "Git history as a living graph",
     external: true,
   },
+  {
+    label: "Tempo",
+    href: "https://calendar.erluxman.dev",
+    hint: "Calendar & scheduling, minus the back-and-forth",
+    external: true,
+  },
 ];
 
 export const NAV: LinkItem[] = [
