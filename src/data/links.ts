@@ -31,6 +31,11 @@ export const PROJECTS: LinkItem[] = [
 ];
 
 export const NAV: LinkItem[] = [
-  { label: "Blog", href: "/blog", hint: "Notes on code — coming soon" },
+  {
+    label: "Blog",
+    href: "https://blog.erluxman.dev",
+    hint: "Notes on code",
+    external: true,
+  },
   ...PROJECTS,
 ];
