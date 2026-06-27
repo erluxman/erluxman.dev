@@ -1,0 +1,4 @@
+# Never cache the service worker — browsers must always re-fetch it so the
+# self-destroying sw.js below reaches clients still running the old Gatsby SW.
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
