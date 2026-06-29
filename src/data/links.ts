@@ -3,9 +3,16 @@ export type LinkItem = {
   href: string;
   hint?: string;
   external?: boolean;
+  accent?: boolean;
 };
 
 export const SOCIALS: LinkItem[] = [
+  {
+    label: "Hire me on Upwork",
+    href: "https://www.upwork.com/freelancers/erluxman",
+    external: true,
+    accent: true,
+  },
   { label: "GitHub", href: "https://github.com/erluxman", external: true },
   { label: "Twitter", href: "https://twitter.com/erluxman", external: true },
   {

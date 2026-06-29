@@ -73,7 +73,11 @@ export default function Home() {
               href={s.href}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-ink transition-colors"
+              className={
+                s.accent
+                  ? "text-accent hover:text-ink font-semibold transition-colors"
+                  : "hover:text-ink transition-colors"
+              }
             >
               {s.label}
             </a>
