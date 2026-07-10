@@ -24,6 +24,12 @@ export const SOCIALS: LinkItem[] = [
 
 export const PROJECTS: LinkItem[] = [
   {
+    label: "System Design Sandbox",
+    href: "https://systemdesign.erluxman.dev",
+    hint: "Build a system, break it, watch it respond",
+    external: true,
+  },
+  {
     label: "Bridza",
     href: "https://bridza.erluxman.dev",
     hint: "AI automation flow management",
