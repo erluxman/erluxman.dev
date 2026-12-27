@@ -33,7 +33,7 @@ export const PROJECTS: LinkItem[] = [
   },
   {
     label: "System Visualizer",
-    href: "https://github.com/erluxman/luxstore",
+    href: "https://github.com/erluxman/luxstore/tree/main/products/system-visualizer",
     hint: "Local-only Rust static analyzer mapping screens, actions & data paths",
     tag: "Rust · Electron · CLI",
     external: true,
@@ -82,25 +82,38 @@ export const PROJECTS: LinkItem[] = [
   },
 ];
 
-export const PRIVATE_SYSTEMS: { name: string; summary: string; stack: string }[] = [
+export const PRIVATE_SYSTEMS: {
+  name: string;
+  href: string;
+  summary: string;
+  stack: string;
+}[] = [
   {
     name: "Career Growth",
-    summary: "Local-first Flutter app over a threaded Rust engine with permissioned AgentDoor guardrails & Rust Cloudflare Worker.",
+    href: "https://github.com/erluxman/luxstore/tree/main/products/career-growth",
+    summary:
+      "Local-first Flutter app over a threaded Rust engine with permissioned AgentDoor guardrails & Rust Cloudflare Worker.",
     stack: "Flutter · Rust FFI · CF Workers · D1 · R2",
   },
   {
     name: "Skill Router Desktop",
-    summary: "100% pure Rust GPU-rendered desktop app (zero browser/JS) with WGSL 3D shaders analyzing 10 AI coding agents.",
+    href: "https://github.com/erluxman/luxstore/tree/main/products/skill-router",
+    summary:
+      "100% pure Rust GPU-rendered desktop app (zero browser/JS) with WGSL 3D shaders analyzing 10 AI coding agents.",
     stack: "Rust · egui · wgpu · WGSL",
   },
   {
-    name: "PowerDeck",
-    summary: "Local-first video & deck editor with a built-in MCP server for live human + AI co-editing & Android MediaPipe/TFLite cam.",
+    name: "PowerDeck & PowerDeck Swift",
+    href: "https://github.com/erluxman/luxstore/tree/main/products/power-deck",
+    summary:
+      "Local-first video & deck editor with a built-in MCP server for live human + AI co-editing & Android MediaPipe/TFLite cam.",
     stack: "Electron · MCP · Swift 6/Metal · TFLite",
   },
   {
     name: "Life OS & Focus Pilot",
-    summary: "Flutter apps backed by a SQLCipher-encrypted Rust core, Cloudflare Durable Objects, and native Kotlin Compose widgets.",
+    href: "https://github.com/erluxman/luxstore/tree/main/products/productive",
+    summary:
+      "Flutter apps backed by a SQLCipher-encrypted Rust core, Cloudflare Durable Objects, and native Kotlin Compose widgets.",
     stack: "Flutter · Rust SQLCipher · CF Durable Objects",
   },
 ];

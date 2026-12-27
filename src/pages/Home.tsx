@@ -104,24 +104,32 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Private Systems (demos on request) */}
+          {/* Private Systems (visual showcases in Lux Store) */}
           {filteredPrivate.length > 0 && (
             <div className="mt-10 w-full text-left">
               <h2 className="text-ink-faint mb-3 px-1 font-mono text-xs tracking-wider uppercase">
-                Selected Private Systems · Demos on Request
+                Selected Private Systems · Visual Showcases
               </h2>
               <div className="grid w-full gap-3 sm:grid-cols-2">
                 {filteredPrivate.map((p) => (
-                  <div
+                  <a
                     key={p.name}
-                    className="border-line/70 bg-surface/25 rounded-2xl border p-4 text-left"
+                    href={p.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group border-line/70 bg-surface/25 hover:border-accent-soft hover:bg-surface rounded-2xl border p-4 text-left transition-colors"
                   >
-                    <div className="text-ink text-sm font-medium">{p.name}</div>
+                    <div className="text-ink group-hover:text-accent flex items-center justify-between text-sm font-medium transition-colors">
+                      <span>{p.name}</span>
+                      <span className="text-ink-faint group-hover:text-accent">
+                        ↗
+                      </span>
+                    </div>
                     <p className="text-ink-faint mt-1 text-xs">{p.summary}</p>
                     <p className="text-ink-dim mt-2 font-mono text-[11px]">
                       {p.stack}
                     </p>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
