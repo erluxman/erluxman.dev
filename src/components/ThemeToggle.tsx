@@ -21,15 +21,34 @@ export default function ThemeToggle() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "t") {
+        setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (
     <button
       type="button"
       onClick={() => setTheme(next)}
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
-      className="border-line bg-surface/70 text-ink-dim hover:text-ink hover:border-accent-soft inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition-colors"
+      aria-label={`Switch to ${next} mode (shortcut: T)`}
+      title={`Switch to ${next} mode (T)`}
+      className="border-line bg-surface/90 text-ink-dim hover:text-ink hover:border-line2 inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition-colors"
     >
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
     </button>
@@ -39,8 +58,8 @@ export default function ThemeToggle() {
 function SunIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -58,8 +77,8 @@ function SunIcon() {
 function MoonIcon() {
   return (
     <svg
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
