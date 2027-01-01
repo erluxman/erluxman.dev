@@ -1,0 +1,37 @@
+{
+ "ai": {
+  "alt": "A slot machine with an AI sign. Two reels show a check mark and the third shows a cross, and the lever waits to be pulled again.",
+  "src": "/blog/covers/ai.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"446\" y=\"143\" font-size=\"56\" font-weight=\"600\" fill=\"#fff3e4\" text-anchor=\"start\">AI tools</text><text x=\"400\" y=\"715\" font-size=\"54\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">One more</text></svg>"
+ },
+ "notifier": {
+  "alt": "One bell in the middle rings when the data changes, and three widgets that listen redraw themselves.",
+  "src": "/blog/covers/notifier.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"280\" y=\"700\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Data changes</text><text x=\"912\" y=\"181\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Redraw</text><text x=\"912\" y=\"441\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Redraw</text><text x=\"912\" y=\"701\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Redraw</text></svg>"
+ },
+ "habits": {
+  "alt": "A hundred and twenty green tiles, one for each day in a row, next to a sunrise and a pair of running shoes.",
+  "src": "/blog/covers/habits.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"970\" y=\"492\" font-size=\"48\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Before 5 AM</text><text x=\"962\" y=\"616\" font-size=\"41\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">120 days</text><text x=\"962\" y=\"666\" font-size=\"41\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">in a row</text></svg>"
+ },
+ "unbrick": {
+  "alt": "A phone whose screen is a wall of orange bricks with a few knocked out, joined by a cable to a laptop that runs one script.",
+  "src": "/blog/covers/unbrick.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"935\" y=\"600\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Mac or Linux</text><text x=\"865\" y=\"760\" font-size=\"48\" font-weight=\"600\" fill=\"#fff3e4\" text-anchor=\"middle\">./flash_all.sh</text></svg>"
+ },
+ "journey": {
+  "alt": "A road winds from day 1 on April 5 to a flag at day 100 on July 14.",
+  "src": "/blog/covers/journey.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"190\" y=\"710\" font-size=\"80\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">1</text><text x=\"296\" y=\"774\" font-size=\"44\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">April 5</text><text x=\"764\" y=\"166\" font-size=\"54\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"end\">Day 100</text><text x=\"764\" y=\"216\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"end\">July 14</text><text x=\"600\" y=\"580\" font-size=\"44\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">50</text></svg>"
+ },
+ "kotlin": {
+  "alt": "A long page of fifty lines shrinks to one small tile with the word data.",
+  "src": "/blog/covers/kotlin.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"295\" y=\"800\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">50 lines of Java</text><text x=\"915\" y=\"412\" font-size=\"112\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">data</text><text x=\"915\" y=\"800\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">1 word of Kotlin</text></svg>"
+ },
+ "awesome-flutter-tips": {
+  "alt": "A hundred small tiles for a hundred tips, beside a large yellow star tile with 2,925 stars.",
+  "src": "/blog/covers/awesome-flutter-tips.webp",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"345\" y=\"810\" font-size=\"60\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">100 tips</text><text x=\"920\" y=\"560\" font-size=\"84\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">2,925</text><text x=\"920\" y=\"628\" font-size=\"44\" font-weight=\"500\" fill=\"#0b090a\" text-anchor=\"middle\">GitHub stars</text></svg>"
+ }
+}

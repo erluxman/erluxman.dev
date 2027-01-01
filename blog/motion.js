@@ -1,0 +1,163 @@
+// What moves on the page: cards that slide into place as you scroll, drawings that float and tilt, and the rubber buddy that follows the mouse.
+// Buddy's keys: A goes to the top, S to the bottom, D opens the hiring page, Esc sends it away or calls it back.
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- cards slide into place ---------- */
+// a spring that overshoots once and settles, as a CSS easing
+const points = Array.from({ length: 33 }, (_, n) => { const t = n / 32; return n === 32 ? 1 : +(1 - Math.exp(-6.2 * t) * Math.cos(8.6 * t)).toFixed(3); });
+const spring = CSS.supports('transition-timing-function', `linear(${points.join()})`) ? `linear(${points.join()})` : 'cubic-bezier(.2,1.4,.4,1)';
+const MOVES = '.R, .art';
+let eye;
+
+function arrive(el, order) {
+  el.classList.remove('wait');
+  const box = el.getBoundingClientRect(), wide = innerWidth, middle = box.left + box.width / 2 - wide / 2;
+  // side by side cards come from their own side, a card across the page comes from the left and the right in turn
+  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = Math.min(150, wide * 0.16);
+  el.animate([{ opacity: 0, translate: `${side * far}px 70px`, rotate: `${side * 5}deg`, scale: '.92' }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 950, delay: order * 80, easing: spring, fill: 'backwards' });
+  el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: 700, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
+  el.querySelectorAll('[data-count]').forEach(count);
+}
+/* numbers run up to their value: <b data-count>11,600+</b> */
+function count(el) {
+  const text = el.textContent, number = Number((text.match(/\d[\d,]*/) || [''])[0].replace(/,/g, '')), start = performance.now() + 250;
+  if (!number) return;
+  const tick = (now) => {
+    const t = Math.max(0, Math.min(1, (now - start) / 1300)), value = Math.round(number * (1 - (1 - t) ** 3));
+    el.textContent = t === 1 ? text : text.replace(/\d[\d,]*/, value.toLocaleString('en-US'));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+/* call it again after new cards are put in "root" */
+export function slideIn(root = document) {
+  if (calm.matches || !('IntersectionObserver' in window)) return;
+  eye ??= new IntersectionObserver((seen) => {
+    seen.filter((s) => s.isIntersecting).forEach((s, n) => { eye.unobserve(s.target); arrive(s.target, Math.min(n, 5)); });
+  }, { rootMargin: '0px 0px -7% 0px' });
+  let n = 0;
+  for (const el of root.querySelectorAll(MOVES)) {
+    if (el.dataset.side || el.parentElement.closest(MOVES) || el.closest('header, .buddy, .lifts')) continue;
+    el.dataset.side = n++ % 2 ? 1 : -1;
+    const top = el.getBoundingClientRect().top;
+    if (top < innerHeight * 0.93 && el.offsetParent) { el.querySelectorAll('[data-count]').forEach(count); continue; } // already on screen: leave it where it is
+    el.classList.add('wait'); eye.observe(el);
+  }
+}
+
+/* ---------- drawings and small cards tilt toward the mouse ---------- */
+const TILTS = '.art, .tile, .photo, .step, .say, .rev, .key';
+export function tilt() {
+  if (calm.matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  let held;
+  const drop = () => { held?.style.removeProperty('transform'); held = null; };
+  addEventListener('pointermove', (event) => {
+    const el = event.pointerType === 'mouse' && !event.buttons ? event.target.closest?.(TILTS) : null;
+    if (el !== held) { drop(); held = el; el?.classList.add('tilts'); }
+    if (!el) return;
+    const box = el.getBoundingClientRect(), x = (event.clientX - box.left) / box.width - 0.5, y = (event.clientY - box.top) / box.height - 0.5;
+    el.style.transform = `perspective(900px) rotateX(${(-y * 11).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg)`;
+  }, { passive: true });
+  addEventListener('pointerdown', drop, { passive: true });
+  document.documentElement.addEventListener('mouseleave', drop);
+}
+
+/* ---------- a drawing that takes off: waits for its pictures and for someone to look, then flies again on each return ---------- */
+export async function takeOff(scene, plane) {
+  const still = () => plane.style.removeProperty('opacity');
+  if (calm.matches || !('IntersectionObserver' in window)) return still();
+  await Promise.race([Promise.allSettled([...scene.querySelectorAll('img')].map((img) => img.decode())), new Promise((done) => setTimeout(done, 8000))]);
+  let inView = false, flew = false, hover;
+  const fly = () => {
+    if (flew || !inView || document.hidden) return;
+    flew = true; still(); hover?.cancel();
+    plane.animate([
+      { transform: 'translate(-31%,46%) rotate(-38deg) scale(.4)', opacity: 0 }, { opacity: 1, offset: 0.08 },
+      { transform: 'translate(-13%,15%) rotate(-16deg) scale(.8)', offset: 0.55 }, { transform: 'translate(2%,-3%) rotate(3deg) scale(1.03)', offset: 0.86 }, { transform: 'none' },
+    ], { duration: 2200, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'backwards' }).finished.then(() => {
+      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '6px -12px', rotate: '1.6deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
+    }, () => {});
+  };
+  new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) flew = false; fly(); }, { threshold: [0, 0.35] }).observe(scene);
+  document.addEventListener('visibilitychange', fly);
+}
+
+/* ---------- the buddy ---------- */
+const UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
+const svg = (path) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+const go = (top) => scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+const bottom = () => document.documentElement.scrollHeight - innerHeight;
+const typing = (el) => el?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+const remember = (off) => { try { localStorage.setItem('buddy', off ? 'off' : 'on'); } catch { /* private window */ } };
+const wasOff = () => { try { return localStorage.getItem('buddy') === 'off'; } catch { return false; } };
+
+export function buddy({ hire }) {
+  const root = document.documentElement, mouse = matchMedia('(hover:hover) and (pointer:fine)');
+  const open = () => Object.assign(document.createElement('a'), { href: hire, target: '_blank', rel: 'noopener' }).click();
+
+  // fingers have no pointer to follow, so they get two buttons that stay put
+  const lifts = document.createElement('div'); lifts.className = 'lifts';
+  lifts.innerHTML = `<button type="button" class="R white" aria-label="Go to the top">${svg(UP)}</button><button type="button" class="R orange" aria-label="Go to the bottom">${svg(DOWN)}</button>`;
+  lifts.firstChild.onclick = () => go(0); lifts.lastChild.onclick = () => go(bottom());
+
+  const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
+  pet.innerHTML = `<div class="body"><i class="tip up"></i><i class="tip down"></i><div class="R orange face"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>
+<div class="says"><span class="R white" data-k="a"><b>A</b>${svg(UP)}Top</span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}Bottom</span><span class="R dark" data-k="d"><b>D</b>Hire me</span></div>`;
+  document.body.append(pet, lifts);
+  const keys = Object.fromEntries([...pet.querySelectorAll('[data-k]')].map((el) => [el.dataset.k, el]));
+
+  let off = wasOff(), seen = false, x = 0, y = 0, toX = 0, toY = 0, vx = 0, vy = 0, lookX = 0, lookY = 0, pull = 0, frame = 0, last = scrollY, quiet;
+  const wake = () => { frame ||= requestAnimationFrame(step); };
+  const talk = () => { pet.classList.add('talk'); clearTimeout(quiet); quiet = setTimeout(() => pet.classList.remove('talk'), 2200); };
+  const show = () => { const on = !off && mouse.matches; root.classList.toggle('buddy-on', on); pet.classList.toggle('here', on && seen); };
+  const ends = () => { keys.a.classList.toggle('there', scrollY < 8); keys.s.classList.toggle('there', scrollY > bottom() - 8); lifts.classList.toggle('here', scrollY > innerHeight * 0.8); };
+
+  function step() {
+    frame = 0;
+    const k = calm.matches ? 1 : 0.16, drag = calm.matches ? 0 : 0.68;
+    vx = calm.matches ? toX - x : (vx + (toX - x) * k) * drag; vy = calm.matches ? toY - y : (vy + (toY - y) * k) * drag;
+    x += vx; y += vy; pull *= 0.86;
+    const speed = Math.min(1, Math.hypot(vx, vy) / 40), lean = calm.matches ? 0 : pull;
+    // it looks where the mouse goes, and up or down while the page scrolls
+    const aimX = Math.max(-1, Math.min(1, vx / 9)) * (1 - Math.abs(pull)), aimY = pull || Math.max(-1, Math.min(1, vy / 9));
+    lookX += (aimX - lookX) * 0.3; lookY += (aimY - lookY) * 0.3;
+    const s = pet.style;
+    s.setProperty('--x', `${x.toFixed(1)}px`); s.setProperty('--y', `${y.toFixed(1)}px`);
+    s.setProperty('--lx', lookX.toFixed(3)); s.setProperty('--ly', lookY.toFixed(3));
+    s.setProperty('--sx', (1 - Math.abs(lean) * 0.16 - speed * 0.04).toFixed(3)); s.setProperty('--sy', (1 + Math.abs(lean) * 0.24 + speed * 0.04).toFixed(3));
+    s.setProperty('--turn', `${calm.matches ? 0 : Math.max(-14, Math.min(14, vx * 0.7)).toFixed(1)}deg`);
+    pet.classList.toggle('goes-up', pull < -0.12); pet.classList.toggle('goes-down', pull > 0.12);
+    if (Math.abs(vx) + Math.abs(vy) + Math.abs(toX - x) + Math.abs(toY - y) > 0.2 || Math.abs(pull) > 0.02 || Math.abs(lookX) + Math.abs(lookY) > 0.04) wake();
+  }
+  addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || off) return;
+    toX = event.clientX; toY = event.clientY;
+    if (!seen) { seen = true; x = toX; y = toY; show(); }
+    pet.classList.add('here');
+    pet.classList.toggle('flip-x', toX > innerWidth - 190); pet.classList.toggle('flip-y', toY > innerHeight - 170);
+    // on something to press or type in, its hints step aside
+    pet.classList.toggle('hush', !!event.target.closest?.('a, button, input, textarea, select, summary'));
+    talk(); wake();
+  }, { passive: true });
+  root.addEventListener('mouseleave', () => pet.classList.remove('here'));
+  addEventListener('scroll', () => {
+    const by = scrollY - last; last = scrollY; ends();
+    if (off || !seen) return;
+    pull = Math.max(-1, Math.min(1, pull + by / 90)); talk(); wake();
+  }, { passive: true });
+  addEventListener('resize', ends);
+  mouse.addEventListener('change', show);
+
+  addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing || typing(event.target)) return;
+    const key = event.key.toLowerCase();
+    if (key === 'escape') { off = !off; remember(off); show(); return; }
+    if (off || !keys[key]) return;
+    keys[key].classList.add('down'); setTimeout(() => keys[key].classList.remove('down'), 260); talk();
+    if (key === 'a') { pull = -1; go(0); }
+    if (key === 's') { pull = 1; go(bottom()); }
+    if (key === 'd') { pet.classList.add('glad'); setTimeout(() => pet.classList.remove('glad'), 700); open(); }
+    wake();
+  });
+  show(); ends();
+}

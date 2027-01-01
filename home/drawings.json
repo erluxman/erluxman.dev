@@ -1,0 +1,62 @@
+{
+ "focus-pilot": {
+  "alt": "A phone lies face down. A white plane flies a route from Kathmandu to Dubai, and a boarding pass says focus flight.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"244\" y=\"508\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Kathmandu</text><text x=\"956\" y=\"508\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Dubai</text><text x=\"292\" y=\"714\" font-size=\"43\" font-weight=\"600\" fill=\"#fff3e4\" text-anchor=\"start\">Phone</text><text x=\"292\" y=\"768\" font-size=\"43\" font-weight=\"600\" fill=\"#fff3e4\" text-anchor=\"start\">face down</text><text x=\"640\" y=\"712\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">KTM</text><text x=\"830\" y=\"712\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">DXB</text><text x=\"640\" y=\"782\" font-size=\"38\" font-weight=\"500\" fill=\"#5a4636\" text-anchor=\"start\">Focus flight</text></svg>"
+ },
+ "life-os": {
+  "alt": "A phone shows today with two habits ticked and one left. Around it: habits, focus, calendar and a locked journal.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"454\" y=\"186\" font-size=\"56\" font-weight=\"600\" fill=\"#ffffff\" text-anchor=\"start\">Today</text><text x=\"556\" y=\"406\" font-size=\"42\" font-weight=\"500\" fill=\"#5a4636\" text-anchor=\"start\">Meditate</text><text x=\"556\" y=\"522\" font-size=\"42\" font-weight=\"500\" fill=\"#5a4636\" text-anchor=\"start\">Read</text><text x=\"556\" y=\"638\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Run</text><text x=\"215.0\" y=\"392\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Habits</text><text x=\"215.0\" y=\"792\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Focus</text><text x=\"985.0\" y=\"392\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Calendar</text><text x=\"985.0\" y=\"792\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Journal</text></svg>"
+ },
+ "aira": {
+  "alt": "Three stages in a row: spec, build, review. An AI tool does each stage, and a person checks the work before the next one starts.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"230\" y=\"314\" font-size=\"58\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Spec</text><text x=\"600\" y=\"314\" font-size=\"58\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Build</text><text x=\"970\" y=\"314\" font-size=\"58\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Review</text><text x=\"316\" y=\"760\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">AI does</text><text x=\"316\" y=\"810\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">each stage</text><text x=\"856\" y=\"760\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">You check</text><text x=\"856\" y=\"810\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">each one</text></svg>"
+ },
+ "dumblauncher": {
+  "alt": "A plain phone screen lists four apps as words. Opening one leads to a large circle that says breathe first.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"186\" y=\"250\" font-size=\"46\" font-weight=\"500\" fill=\"#fff3e4\" text-anchor=\"start\">Calls</text><text x=\"186\" y=\"366\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Messages</text><text x=\"186\" y=\"482\" font-size=\"46\" font-weight=\"500\" fill=\"#fff3e4\" text-anchor=\"start\">Maps</text><text x=\"186\" y=\"598\" font-size=\"46\" font-weight=\"500\" fill=\"#fff3e4\" text-anchor=\"start\">Camera</text><text x=\"880\" y=\"752\" font-size=\"56\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Breathe first</text></svg>"
+ },
+ "career-growth": {
+  "alt": "Three bars compare you with the role you want: skills, proof and people. Below, AI suggests and you send.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"282\" y=\"196\" font-size=\"58\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">The role you want</text><text x=\"162\" y=\"343\" font-size=\"40\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Skills</text><text x=\"162\" y=\"417\" font-size=\"40\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Proof</text><text x=\"162\" y=\"491\" font-size=\"40\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">People</text><text x=\"316\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">AI</text><text x=\"316\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">suggests</text><text x=\"856\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">You</text><text x=\"856\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">send</text></svg>"
+ },
+ "skill-router": {
+  "alt": "A film strip replays what an AI agent did, step by step. Below, a skill that helped is kept and one that did not is cut.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"316\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Earned</text><text x=\"316\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">its place</text><text x=\"856\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Dead weight,</text><text x=\"856\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">cut it</text></svg>"
+ },
+ "awesome-flutter-tips": {
+  "alt": "A hundred small tiles for a hundred tips, beside a large yellow star tile with 2,925 stars.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"345\" y=\"810\" font-size=\"60\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">100 tips</text><text x=\"920\" y=\"560\" font-size=\"84\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">2,925</text><text x=\"920\" y=\"628\" font-size=\"44\" font-weight=\"500\" fill=\"#0b090a\" text-anchor=\"middle\">GitHub stars</text></svg>"
+ },
+ "learn": {
+  "alt": "Typing reopen in a search bar finds Reopen Closed Tab, and the pointer clicks it.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"262\" y=\"198\" font-size=\"72\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">reopen</text><text x=\"126\" y=\"440\" font-size=\"62\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Reopen</text><text x=\"126\" y=\"514\" font-size=\"62\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">closed tab</text><text x=\"1005\" y=\"481\" font-size=\"72\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">T</text><text x=\"70\" y=\"700\" font-size=\"56\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Type what you see.</text><text x=\"70\" y=\"776\" font-size=\"56\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Learn clicks it.</text></svg>"
+ },
+ "system-visualizer": {
+  "alt": "A map of an app: one screen leads to two actions, and each action leads to data. A lock shows it stays on your machine.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"195\" y=\"546\" font-size=\"48\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Screen</text><text x=\"610\" y=\"690\" font-size=\"48\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Actions</text><text x=\"1000\" y=\"690\" font-size=\"48\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Data</text><text x=\"222\" y=\"793\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Stays on your machine</text></svg>"
+ },
+ "gitgraph": {
+  "alt": "One changed file in the middle, three files at risk around it, four safe files further out.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"192\" y=\"797\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Changed</text><text x=\"572\" y=\"797\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">At risk</text><text x=\"932\" y=\"797\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Safe</text></svg>"
+ },
+ "evo-4": {
+  "alt": "A small sound card with one large knob, beside a panel with three sliders and live meters.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"616\" y=\"192\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Output</text><text x=\"616\" y=\"398\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Monitor</text><text x=\"616\" y=\"604\" font-size=\"50\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Mic</text></svg>"
+ },
+ "toyanath-patro": {
+  "alt": "A calendar page with one day picked out, beside two tiles that turn the Nepali year 2083 into 2027. It works offline.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"744\" y=\"180\" font-size=\"42\" font-weight=\"600\" fill=\"#ffffff\" text-anchor=\"start\">Nepali year</text><text x=\"740\" y=\"290\" font-size=\"112\" font-weight=\"600\" fill=\"#ffffff\" text-anchor=\"start\">2083</text><text x=\"744\" y=\"520\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">AD</text><text x=\"740\" y=\"630\" font-size=\"112\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">2027</text><text x=\"800\" y=\"778\" font-size=\"44\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Works offline</text></svg>"
+ },
+ "goalnepal": {
+  "alt": "A green football pitch with a ball on the centre spot. Two tiles below it stand for news and matches.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"256\" y=\"752\" font-size=\"54\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">News</text><text x=\"806\" y=\"752\" font-size=\"54\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Matches</text></svg>"
+ },
+ "yellowq": {
+  "alt": "A work order on a clipboard with two jobs ticked and a signature, next to a wrench, a camera and a sign that it works offline.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"172\" y=\"262\" font-size=\"52\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Work order</text><text x=\"876\" y=\"638\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Photos</text><text x=\"876\" y=\"792\" font-size=\"46\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Offline too</text></svg>"
+ },
+ "kazeel": {
+  "alt": "A card of tasks leads to an AI card, and that one to a stack of coins. A lock stands for choosing what you share.",
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"230\" y=\"508\" font-size=\"56\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"middle\">Tasks</text><text x=\"600\" y=\"508\" font-size=\"56\" font-weight=\"600\" fill=\"#fff3e4\" text-anchor=\"middle\">AI match</text><text x=\"970\" y=\"508\" font-size=\"56\" font-weight=\"600\" fill=\"#ffffff\" text-anchor=\"middle\">Rewards</text><text x=\"238\" y=\"753\" font-size=\"52\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">You choose what you share</text></svg>"
+ }
+}

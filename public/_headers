@@ -2,3 +2,15 @@
 # self-destroying sw.js below reaches clients still running the old Gatsby SW.
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+# Keep search engines to erluxman.dev: previews and the pages.dev copies aren't listed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# The form for posts: not for search engines, and never inside another site's page.
+/blog/write/*
+  X-Robots-Tag: noindex
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
