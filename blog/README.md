@@ -27,9 +27,25 @@ description: One line under the title.
 
 The name of the file is its address: `posts/my-post.md` opens at `/blog/my-post/`. Three more lines are there if you want them:
 
-- `cover:` the name of a drawing in `covers.json`, or a picture in `media/` such as `photo.webp`. Without it, the post gets a rubber tile with a word from its title.
+- `cover:` the name of a drawing, or a picture in `media/` such as `photo.webp`. Without it, the post gets a rubber tile with a word from its title.
 - `series:` posts with the same series share one row of keys on the front page.
 - `draft: true` keeps the post off the site.
+
+## The picture on top
+
+Press **Picture on top** in the editor to see every drawing, then pick one and change its colors, icons, words and numbers. The picture changes as you type. **Edit drawing** opens the one the post already has.
+
+The values go into the post's own top lines, and only the ones you changed, so two posts can use the same drawing with different values:
+
+```
+cover: bars
+cover-title: Build time
+cover-bars: Before; 80; coral | After; 30; mint
+```
+
+The drawings are `ai`, `notifier`, `habits`, `unbrick`, `journey`, `kotlin`, `awesome-flutter-tips`, `big-number`, `bars`, `versus`, `code`, `steps`, `checklist`, `phone`, `ring`, `chat` and `keys`. In a list, `;` stands between the values of one thing and `|` between things, so the editor leaves both out of your words.
+
+**Save** also keeps `media/<address>-share.webp`, a picture of your drawing for the card that other sites show beside a link. Publish sends it with the post.
 
 ## What the markdown turns into
 
@@ -52,6 +68,8 @@ Everything else in normal markdown works as you expect. HTML in a post is shown 
 ## Files
 
 - `engine/` turns markdown into the page. It needs nothing else and runs in the browser and in Node. Change a color in `rubber-md.css` and every post follows.
+- `art/` holds the drawings. Each one in `drawings.js` is a list of fields, which the dialog shows, and a function that draws them from the parts in `kit.js`. `icons.js` holds the icons.
+- `covers.json` names the finished pictures of the first seven drawings. They show until a value is changed.
 - `pages.js` and `blog.css` draw the front page and what stands around a post.
 - `motion.js` and `motion.css` make the cards slide in and move the buddy by the mouse. Its keys are A for the top, S for the bottom, D for hiring, and Esc to send it away.
 - `build.mjs` writes the finished pages to `dist/blog`. `pnpm build` runs it, and stops if a post has no title or date, or a picture is missing.

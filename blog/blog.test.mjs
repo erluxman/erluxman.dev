@@ -9,6 +9,8 @@ import { after, before, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { render } from './engine/rubber-md.js';
 import { here } from './library.mjs';
+import { DRAWINGS, art, lines, values } from './art/drawings.js';
+import { frontMatter } from './engine/rubber-md.js';
 
 const box = mkdtempSync(join(tmpdir(), 'desk-')), work = join(box, 'work'), hub = join(box, 'hub.git'), posts = join(work, 'blog', 'posts');
 const git = (...args) => execFileSync('git', args, { cwd: work, encoding: 'utf8', stdio: 'pipe' }).trim();
@@ -29,6 +31,21 @@ const draft = (title, body = 'Hello.') => `---\ntitle: ${title}\ndate: 2027-01-0
 test('markdown can’t put code on the page', () => {
   const { html } = render('## <img src=x onerror=alert(1)>\n[a](javascript:alert(1)) ![x](x"onerror="alert(1))\n\n<script>alert(1)</script>');
   assert.ok(!/<script|<img src=x|href="javascript|"onerror=/.test(html), html);
+});
+test('every drawing can be changed, and its values come back from the post as they were', () => {
+  const other = (f) => ({ color: 'pink', icon: 'rocket', number: f.max, choice: f.options?.at(-1), code: 'a: "1"\n\\n; | {}', text: 'Is it 5: "done"? # yes'.slice(0, f.max).trim() }[f.type] ?? Array.from({ length: f.max }, () => Object.fromEntries(f.cells?.map((c) => [c.key, other(c)]) ?? [])));
+  for (const [name, { fields }] of Object.entries(DRAWINGS)) {
+    assert.deepEqual(lines(name, values({ cover: name })), {}, `${name} writes nothing until it is changed`);
+    const mine = Object.fromEntries(fields.map((f) => [f.key, other(f)])), top = Object.entries({ cover: name, ...lines(name, mine) }).map(([k, v]) => `${k}: ${v}`).join('\n');
+    const { meta } = frontMatter(`---\n${top}\n---\n\nHello.\n`); assert.deepEqual(values(meta), mine, name);
+    for (const html of [art({ cover: name }), art(meta)]) assert.ok(!/undefined|NaN/.test(html), name);
+  }
+});
+test('words in a drawing can’t put code on the page, and a value it doesn’t know falls back', () => {
+  for (const [name, { fields }] of Object.entries(DRAWINGS)) {
+    const bad = '"><img src=x onerror=alert(1)>', meta = Object.fromEntries(fields.map((f) => [`cover-${f.key}`, f.type === 'rows' ? Array.from({ length: f.max }, () => f.cells.map(() => bad).join(';')).join('|') : bad]));
+    assert.ok(!/<img|onerror=alert\(1\)>/.test(art({ cover: name, ...meta }).replace(/&lt;img src=x onerror=alert\(1\)&gt;/g, '')), name);
+  }
 });
 test('every post is built, with no dead link or missing picture, and no editor', () => {
   const out = join(box, 'dist'); execFileSync('node', [join(here, 'build.mjs'), out]);

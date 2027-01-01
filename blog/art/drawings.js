@@ -146,7 +146,10 @@ export const DRAWINGS = {
     alt: (v) => `${v.steps.length} steps: ${v.steps.map((s) => s.label).join(', ')}.`,
     draw(d, v) {
       const n = v.steps.length, z = n > 4 ? 216 : n > 3 ? 236 : 290, pitch = n > 1 ? (1060 - z) / (n - 1) : 0, at = v.steps.map((_, i) => [70 + i * pitch, i % 2 ? 470 : 110]);
-      for (let i = 1; i < n; i++) d.bend(at[i - 1][0] + z * 0.8, at[i - 1][1] + z / 2, at[i][0] + z * 0.2, at[i][1] + z / 2, 24);
+      for (let i = 1; i < n; i++) { // out of the side and into the top on the way down, out of the top and into the side on the way up
+        const [x1, y1] = at[i - 1], [x2, y2] = at[i], side = Math.min(y1, y2) + z / 2;
+        d.groove(y2 > y1 ? `M${x1 + z - 20} ${side} H${x2 + z * 0.34 - 40} Q${x2 + z * 0.34} ${side} ${x2 + z * 0.34} ${side + 40} V${y2 + 20}` : `M${x1 + z * 0.66} ${y1 + 20} V${side + 40} Q${x1 + z * 0.66} ${side} ${x1 + z * 0.66 + 40} ${side} H${x2 + 20}`, 24);
+      }
       v.steps.forEach((s, i) => { const [x, y] = at[i]; d.tile(x, y, z, s.color, s.icon, 2).box(x - 22, y - 26, 84, 84, 'dark', 26, 9).text(x + 20, y + 34, String(i + 1), 50, { color: PAPER, at: 'middle' }).words(x + z / 2, y + z + 62, s.label, 46, { max: Math.min(pitch * 1.25, 420) || 420 }); });
     },
   },
@@ -169,8 +172,8 @@ export const DRAWINGS = {
     fields: [text('headline', 'Headline', 'Widgets you will use daily', 48), icon('icon', 'Icon over it', 'smartphone'), color('icon-color', 'Icon color', 'orange'), text('bar', 'App name', 'My app', 14), color('bar-color', 'App bar', 'blue'), rows('apps', 'On the screen', 'heart; coral | star; yellow | map-pin; mint | camera; purple', [icon('icon', 'Icon', 'star'), color('color', 'Color', 'yellow')], 1, 6, 'Tile'), text('button', 'Button', 'Get started', 16), color('button-color', 'Button color', 'dark')],
     alt: (v) => `A phone beside the words ${v.headline}.`,
     draw(d, v) {
-      const n = v.apps.length, over = Math.ceil(n / 2), z = Math.min(150, (460 - (over - 1) * 22) / over), ys = spread(over, z, 22, 455);
-      phoneTop(d, 80, 30, 420, 840, '#fff8ef'); d.box(114, 84, 352, 104, v['bar-color'], 32, 9).text(290, 152, v.bar, 46, { on: v['bar-color'], at: 'middle', max: 310 });
+      const n = v.apps.length, over = Math.ceil(n / 2), z = Math.min(150, (460 - (over - 1) * 22) / over), ys = spread(over, z, 22, 445);
+      phoneTop(d, 80, 30, 420, 840, '#fff8ef'); d.box(114, 64, 352, 112, v['bar-color'], 46, 9).text(290, 136, v.bar, 46, { on: v['bar-color'], at: 'middle', max: 310 });
       v.apps.forEach((a, i) => { const alone = n % 2 && i === n - 1; d.tile(alone ? 290 - z / 2 : 290 + (i % 2 ? 12 : -12 - z), ys[Math.floor(i / 2)], z, a.color, a.icon, 2.2); });
       d.box(130, 714, 320, 96, v['button-color'], 48, 11).text(290, 777, v.button, 40, { on: v['button-color'], at: 'middle', max: 270 });
       d.tile(580, 110, 190, v['icon-color'], v.icon, 2.1).words(580, 560, v.headline, 104, { at: 'start', max: 560, lines: 4, lead: 1.1 });
@@ -207,10 +210,10 @@ export const DRAWINGS = {
     fields: [text('word', 'Word', 'FLUTTER', 12), color('first', 'Key color', 'cyan'), color('second', 'Second key color', 'yellow'), text('bar', 'On the long key', '100 days of tips', 30), color('bar-color', 'Long key color', 'dark')],
     alt: (v) => `Keyboard keys that spell ${v.word}, and a long key that says ${v.bar}.`,
     draw(d, v) {
-      const all = [...v.word], per = all.length > 7 ? Math.ceil(all.length / 2) : Math.max(all.length, 1), lines = [all.slice(0, per), all.slice(per)].filter((l) => l.length), gap = 20, z = Math.min(250, (1080 - gap * (per - 1)) / per), tall = Math.min(z * 1.12, 290), bar = v.bar ? 170 : 0, full = lines.length * tall + (lines.length - 1) * gap + (bar && bar + 26), y0 = 450 - full / 2;
-      const cap = (x, y, w, h, on, t, size) => d.box(x, y, w, h, on, Math.min(w, h) * 0.2, 17).box(x + 14, y + 9, w - 28, h - 34, on, Math.min(w, h) * 0.2 - 14, 5).text(x + w / 2, y + h / 2 - 8 + size * 0.35, t, size, { on, at: 'middle', max: w - 50 });
-      lines.forEach((l, r) => spread(l.length, z, gap, 600).forEach((x, i) => { if (l[i].trim()) cap(x, y0 + r * (tall + gap), z, tall, (i + r) % 2 ? v.second : v.first, l[i], z * 0.56); }));
-      if (bar) cap(170, y0 + full - bar, 860, bar, v['bar-color'], v.bar, 62);
+      const all = [...v.word], per = all.length > 7 ? Math.ceil(all.length / 2) : Math.max(all.length, 1), lines = [all.slice(0, per), all.slice(per)].filter((l) => l.length), gap = 20, z = Math.min(250, (1080 - gap * (per - 1)) / per), tall = Math.min(z * (lines.length > 1 ? 1.12 : 1.7), 290), bar = v.bar ? 190 : 0, full = lines.length * tall + (lines.length - 1) * gap + (bar && bar + 26), y0 = 450 - full / 2;
+      const cap = (x, y, w, h, on, t, size) => d.box(x, y, w, h, on, Math.min(w, h) * 0.2, 17).box(x + 14, y + 9, w - 28, h - 34, on, Math.min(w, h) * 0.2 - 14, 5).text(x + w / 2, y + h / 2 - 8 + size * 0.35, t, size, { on, at: 'middle', max: w - 46 });
+      lines.forEach((l, r) => spread(l.length, z, gap, 600).forEach((x, i) => { if (l[i].trim()) cap(x, y0 + r * (tall + gap), z, tall, (i + r) % 2 ? v.second : v.first, l[i], z * 0.6); }));
+      if (bar) cap(150, y0 + full - bar, 900, bar, v['bar-color'], v.bar, 70);
     },
   },
 };
