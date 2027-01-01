@@ -86,7 +86,7 @@ export async function takeOff(scene, plane) {
 }
 
 /* ---------- the buddy ---------- */
-const UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
+const MAIL = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>', UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
 const svg = (path) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 const go = (top) => scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
 const bottom = () => document.documentElement.scrollHeight - innerHeight;
@@ -100,8 +100,8 @@ export function buddy({ hire }) {
 
   // fingers have no pointer to follow, so they get two buttons that stay put
   const lifts = document.createElement('div'); lifts.className = 'lifts';
-  lifts.innerHTML = `<button type="button" class="R white" aria-label="Go to the top">${svg(UP)}</button><button type="button" class="R orange" aria-label="Go to the bottom">${svg(DOWN)}</button>`;
-  lifts.firstChild.onclick = () => go(0); lifts.lastChild.onclick = () => go(bottom());
+  lifts.innerHTML = `<button type="button" class="R white" aria-label="Go to the top">${svg(UP)}</button><button type="button" class="R orange" aria-label="Go to the bottom">${svg(DOWN)}</button><a class="R dark" href="/#contact" aria-label="Contact me">${svg(MAIL)}</a>`;
+  lifts.children[0].onclick = () => go(0); lifts.children[1].onclick = () => go(bottom());
 
   const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
   pet.innerHTML = `<div class="body"><i class="tip up"></i><i class="tip down"></i><div class="R orange face"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>

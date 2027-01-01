@@ -19,23 +19,23 @@ const NUMBERS = [['8+', 'years building mobile apps'], ['11,600+', 'hours worked
 /* drawing: a picture in img/ with its words in drawings.json. mine: what you built in it, in one sentence.
    screen: a real screen of the app in img/, with what it shows, where it comes from and the color behind it. */
 const CLIENTS = [
-  { drawing: 'yellowq', name: 'yellowQ', what: 'Field crews open their work orders, take photos and collect signatures, even where there is no signal.', more: 'I lead its mobile work, in Flutter for Android and iPhone.', mine: '', links: [[`${PLAY}nl.yellowq`, 'Google Play'], ['https://apps.apple.com/us/app/yellowq-fsm/id1573949443', 'App Store']],
-    screen: { file: 'yellowq-screen.webp', width: 480, height: 1047, alt: 'A work order in the yellowQ app: the job is done, with its time and place, and buttons for photos, hours, tools and a signature.', from: 'Its real screen, from Google Play', color: '#fed000' } },
-  { drawing: 'toyanath-patro', name: 'Toyanath Patro', what: 'A Nepali calendar that works offline and turns Nepali dates into AD.', more: 'More than 100,000 downloads on Google Play. From my years at Gurkha Technology.', mine: '', links: [[`${PLAY}com.toyanathpatro.gurkha`, 'Google Play']] },
-  { drawing: 'goalnepal', name: 'GoalNepal', what: 'The app of Nepal’s football site: news, matches and expert views.', more: '', mine: '', links: [['https://goalnepal.com/', 'goalnepal.com']] },
-  { drawing: 'kazeel', name: 'Kazeel', what: 'People finish small tasks, like surveys, and earn rewards they can turn into cash.', more: '', mine: '', links: [['https://app.kazeel.com/a/', 'Open Kazeel']] },
+  { drawing: 'yellowq', name: 'yellowQ', what: 'Field crews open their work orders, take photos and collect signatures, even where there is no signal.', more: 'I lead its mobile work, in Flutter for Android and iPhone. Its last update went out in November 2026.', mine: '', links: [[`${PLAY}nl.yellowq`, 'Google Play'], ['https://apps.apple.com/us/app/yellowq-fsm/id1573949443', 'App Store']],
+    screen: { file: 'yellowq-screen.webp', width: 480, height: 1047, alt: 'A work order in the yellowQ app: the job is done, with its time and place, and buttons for photos, hours, tools and a signature.', from: 'A real screen, from Google Play', color: '#fed000' } },
+  { drawing: 'toyanath-patro', name: 'Toyanath Patro', what: 'A Nepali calendar that works offline and turns Nepali dates into AD.', more: 'More than 100,000 downloads on Google Play.', mine: '', links: [[`${PLAY}com.toyanathpatro.gurkha`, 'Google Play']] },
+  { drawing: 'goalnepal', name: 'GoalNepal', what: 'The app of Nepal’s football site: news, matches and expert views.', more: 'In my portfolio since 2017.', mine: '', links: [['https://goalnepal.com/', 'goalnepal.com']] },
+  { drawing: 'kazeel', name: 'Kazeel', what: 'People finish small tasks, like surveys, and earn rewards they can turn into cash.', more: 'They choose which of their data they share.', mine: '', links: [['https://app.kazeel.com/a/', 'Open Kazeel']] },
 ];
 const OWN = [
-  { drawing: 'focus-pilot', name: 'Focus Pilot', what: 'Put the phone face down and your focus time flies a real route. Pick it up and you hit turbulence.', more: 'Flutter, with Cloudflare behind it.', links: [[`${STORE}/focus-pilot`, 'See more screens']],
-    screen: { file: 'focus-pilot-screen.webp', width: 480, height: 1039, alt: 'Focus Pilot in flight: a plane from behind, 65 km from Nepalgunj, with 3 hours 34 minutes left on the way from Kathmandu to Dubai.', from: 'Its real screen, from Lux Store', color: '#12a0ff' } },
-  { drawing: 'life-os', name: 'Life OS', what: 'Habits, focus, calendar and a journal in one calm app. What you write is encrypted on the phone.', more: 'Flutter over a Rust core, with Kotlin for the Android widgets.', links: [[`${STORE}/productive`, 'See more screens']],
-    screen: { file: 'life-os-screen.webp', width: 390, height: 844, alt: 'The Today screen of Life OS: three of nine things done, what is up next, and the morning routine.', from: 'Its design, from Lux Store', color: '#f45d28' } },
+  { drawing: 'focus-pilot', name: 'Focus Pilot', what: 'Put the phone face down and your focus time flies a real route. Pick it up and you hit turbulence.', more: 'Built in Flutter, with its own server behind it.', links: [[`${STORE}/focus-pilot`, 'See more screens']],
+    screen: { file: 'focus-pilot-screen.webp', width: 480, height: 1039, alt: 'Focus Pilot in flight: a plane from behind, 65 km from Nepalgunj, with 3 hours 34 minutes left on the way from Kathmandu to Dubai.', from: 'A real screen of the app', color: '#12a0ff' } },
+  { drawing: 'life-os', name: 'Life OS', what: 'Habits, focus, calendar and a journal in one calm app. What you write is encrypted on the phone.', more: 'Built in Flutter and Rust, with Android widgets in Kotlin.', links: [[`${STORE}/productive`, 'See more screens']],
+    screen: { file: 'life-os-screen.webp', width: 390, height: 844, alt: 'The Today screen of Life OS: three of nine things done, what is up next, and the morning routine.', from: 'A screen from its design', color: '#f45d28' } },
   { drawing: 'dumblauncher', name: 'DumbLauncher', what: 'A plain Android home screen that asks you to breathe before you open an app.', more: 'Native Kotlin and Jetpack Compose, with 425 tests you can read.', links: [[`${GITHUB}/dumblauncher`, 'Read the code']] },
   { drawing: 'career-growth', name: 'Career Growth', what: 'Shows how far you are from the role you want, and what to do about it today.', more: 'Flutter and Rust. An AI agent can suggest, but never send.', links: [[`${STORE}/career-growth`, 'See the screens']] },
 ];
 const AI = [
   { drawing: 'aira', name: 'Aira', what: 'Splits a job into small stages. An AI tool does each one, and you check it before the next begins.', more: 'Open source. Runs on your own computer, with its history in git.', links: [[`${GITHUB}/bridza`, 'Read the code']] },
-  { drawing: 'skill-router', name: 'Skill Router Desktop', what: 'Replays what an AI coding agent did, like a film, so you see which instructions helped.', more: 'Pure Rust, and it reads 10 different AI coding tools.', links: [[`${STORE}/skill-router`, 'See how it works']] },
+  { drawing: 'skill-router', name: 'Skill Router Desktop', what: 'Replays what an AI coding agent did, like a film, so you see which instructions helped.', more: 'Works with 10 different AI coding tools. Written in Rust.', links: [[`${STORE}/skill-router`, 'See how it works']] },
 ];
 const TIPS = { drawing: 'awesome-flutter-tips', name: 'Awesome Flutter Tips', what: 'A hundred short Flutter tips, one a day for a hundred days. Developers have starred it 2,925 times.', more: 'Free on GitHub since 2020, and forked 248 times.', links: [[`${GITHUB}/awesomefluttertips`, 'Read the tips']] };
 const MORE = [
@@ -45,13 +45,21 @@ const MORE = [
   { drawing: 'evo-4', name: 'evo-4-omarchy', what: 'Makes one sound card work properly on Linux.', links: [[`${GITHUB}/evo-4-omarchy`, 'Read the code']] },
 ];
 
+/* years, where, and what. The hours stand on the Upwork profile. */
+const HISTORY = [
+  ['Now', 'yellowQ', 'I lead the mobile work on its app for field crews.'],
+  ['2020 to 2022', 'Flutter app, through Upwork', '1,193 hours with one client.'],
+  ['2020 to 2021', 'Flutter app, through Upwork', '1,089 hours, with a team I put together.'],
+  ['2018 to 2020', 'Android developer, full time, through Upwork', '1,206 hours with one client.'],
+  ['From 2015', 'Gurkha Technology', 'Mobile development, Toyanath Patro among the apps.'],
+];
+
 /* Word for word from Upwork. by: the client's name, and photo: a square picture in img/, once they have said yes to both. */
 const REVIEWS = [
-  { lead: 'You can trust this guy with your project.', words: 'He is a great freelancer to work with, his Flutter skills are amazing. […] On our app which he spend around 1000 hours working on, he worked in a team he personally created […]', job: 'Flutter app, 2020 to 2021, 1,089 hours', by: '', photo: '' },
-  { words: 'Laxman is an amazing person to work with. Other than being highly skilled in what he does, he is also very quick to communicate and build trust. I am really happy with his work and would like to work with him on future projects as well.', job: 'Live trivia app for Android, 2018', by: '', photo: '' },
-  { words: 'He has great communication skills and is always available-- two traits that determines the success of any project. You will not go wrong with Laxman!', job: 'Step counter app, 2017', by: '', photo: '' },
+  { lead: 'You can trust this guy with your project.', words: 'He is a great freelancer to work with, his Flutter skills are amazing. Besides coding this guy has some great skills in helping thinking what the best approach will be for implementing certain functions into your app. […] He worked in a team he personally created and he also made those guys love our project.', job: 'Flutter app, 2020 to 2021, 1,089 hours', by: '', photo: '' },
   { words: 'Laxman is a nice man. Putting effort into work. He won’t let you down.', job: 'Flutter app, 2020 to 2022, 1,193 hours', by: '', photo: '' },
-  { words: 'He will make your project work whatever it takes.', job: 'Flutter app, 2020', by: '', photo: '' },
+  { words: 'He will make your project work whatever it takes.', job: 'Flutter app, 2020, 210 hours', by: '', photo: '' },
+  { words: 'Other than being highly skilled in what he does, he is also very quick to communicate and build trust.', job: 'Live trivia app for Android, 2018', by: '', photo: '' },
 ];
 
 /* ---------- the pages ---------- */
@@ -71,10 +79,10 @@ const who = (r) => `<figcaption class="who">${r.photo ? `<img class="headshot" s
 const review = (r) => `<figure class="R white rev"><blockquote>“${e(r.words)}”</blockquote>${who(r)}</figure>`;
 const ALL = [...CLIENTS, ...OWN, ...AI, TIPS, ...MORE];
 
-const contact = `<div class="wrap"><section id="contact" class="R dark end"><div><h2>Need a mobile engineer?</h2><p>I’m open to senior and lead roles, remote, and to client projects: a new app, or one that needs looking after. Write me a few lines about it.</p>${EMAIL ? `<p class="reach"><a class="R orange btn mail" href="${MAIL}">${line('mail')}${codes(EMAIL)}</a></p>` : ''}<p class="ways">${PHONE ? `<a class="R white btn" href="${CALL}">Call ${codes(PHONE.replace('+977', '+977 '))}</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></p></div>
-<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>Kathmandu, Nepal. My day covers the morning in Europe, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
+const contact = `<div class="wrap"><section id="contact" class="R dark end"><div><h2>Need a mobile engineer?</h2><p><b>For your app:</b> I build it, or take over one that’s already out and keep it updated.</p><p><b>For your team:</b> I’m open to senior and lead roles, remote.</p><p>Write me a few lines about what you have and what you need.</p>${EMAIL ? `<p class="reach"><a class="R orange btn mail" href="${MAIL}">${line('mail')}${codes(EMAIL)}</a></p>` : ''}<p class="ways">${PHONE ? `<a class="R white btn" href="${CALL}">Call ${codes(PHONE.replace('+977', '+977 '))}</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></p></div>
+<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>In Kathmandu, Nepal. Your morning in Europe is my working day, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
 
-const NAV = `<a href="/#main">Work</a><a href="/#reviews">Reviews</a><a href="/#ai">AI</a><a href="/work/">All projects</a><a href="/blog/">Blog</a>`;
+const NAV = `<a href="/#main">Work</a><a href="/#reviews">Reviews</a><a href="/#ai">AI and code</a><a href="/work/">All projects</a><a href="/blog/">Blog</a>`;
 const frame = (body, { title, text, path, image = '' }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -103,21 +111,20 @@ const HERO = '(max-width:720px) 270px, 500px';
 
 /* "posts" are the published ones, newest first */
 export const home = (posts) => frame(`<main>
-<div class="wrap hero"><div><h1><span>Mobile apps,</span> <span>from first screen</span> <span>to store.</span></h1><p class="lead">I’m Laxman. I build Flutter and native Android apps, lead mobile teams, and look after apps once they’re live, with AI where it helps.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div><p class="open">Open to senior and lead remote roles, and to client projects.</p></div>
+<div class="wrap hero"><div><h1><span>Mobile apps,</span> <span>from first screen</span> <span>to store.</span></h1><p class="lead">I’m Laxman, a mobile engineer in Kathmandu. I build iPhone and Android apps in Flutter, native Android in Kotlin, and I keep working on them after launch.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div><p class="open">Open to client projects, and to senior and lead roles, remote.</p></div>
 <div class="pic" role="img" aria-label="A plane takes off out of a phone screen, with an AI tile and a code tile beside it."><img src="/home/img/hero-phone.webp" srcset="/home/img/hero-phone-s.webp 640w, /home/img/hero-phone.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085" fetchpriority="high"><img class="plane" style="opacity:0" src="/home/img/hero-plane.webp" srcset="/home/img/hero-plane-s.webp 640w, /home/img/hero-plane.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085"></div></div>
 <div class="wrap"><div class="R white nums">${NUMBERS.map(([n, t]) => `<div><b data-count>${n}</b><span>${t}</span></div>`).join('')}</div></div>
-<section id="main" class="wrap"><h2>Apps I’ve worked on for clients</h2><p class="sub">I’ve led mobile teams at yellowQ and Greenplay, and built apps at Gurkha Technology.</p>
+<section id="main" class="wrap"><h2>Apps I’ve worked on for clients</h2><p class="sub">From work orders for field crews in the Netherlands to a Nepali calendar.</p>
 ${unit(CLIENTS[0])}
 <div class="three">${CLIENTS.slice(1).map(card).join('')}</div></section>
+<section id="history" class="wrap"><h2>Work history</h2><dl class="R white past">${HISTORY.map(([when, where, what]) => `<div><dt>${when}</dt><dd><b>${e(where)}</b><span>${e(what)}</span></dd></div>`).join('')}</dl></section>
 <section id="reviews" class="wrap"><h2>What clients say</h2><p class="sub">In their own words, on Upwork.</p>
 <figure class="R white star"><blockquote><p class="hl">“${e(REVIEWS[0].lead)}”</p><p class="more">“${e(REVIEWS[0].words)}”</p></blockquote>${who(REVIEWS[0])}</figure>
-<div class="revs">${REVIEWS.slice(1, 3).map(review).join('')}</div><p class="all">${go([UPWORK, 'Read them all on Upwork'])}</p></section>
-<section id="own" class="wrap"><h2>Apps of my own</h2><p class="sub">Both in Flutter. Lux Store, on GitHub, is where I show what I make.</p>
+<div class="revs">${REVIEWS.slice(1, 4).map(review).join('')}</div><p class="all">${go([UPWORK, 'Read them all on Upwork'])}</p></section>
+<section id="own" class="wrap"><h2>Apps of my own</h2><p class="sub">My own ideas, from the first drawing to the code.</p>
 ${OWN.slice(0, 2).map(unit).join('\n')}</section>
-<section id="ai" class="wrap"><h2>How I work with AI</h2><p class="sub">AI agents make the work faster, and a person still checks each step and answers for the result. I built two tools for that.</p>
-<div class="two">${AI.map(tall).join('')}</div></section>
-<section id="more" class="wrap"><h2>Free for other developers</h2>
-<div class="two">${[TIPS, OWN[2]].map(tall).join('')}</div><p class="all links"><a class="go" href="/work/">All ${ALL.length} projects${icon('arrow-right')}</a>${posts.length ? `<a class="go" href="/blog/">${posts.length === 1 ? 'The blog' : `The blog, ${posts.length} posts`}${icon('arrow-right')}</a>` : ''}</p></section>
+<section id="ai" class="wrap"><h2>AI tools and open code</h2><p class="sub">I build with AI agents, and I still check each step myself. Aira and DumbLauncher are open, so you can read the code.</p>
+<div class="three">${[AI[0], AI[1], OWN[2]].map(card).join('')}</div><p class="all links"><a class="go" href="/work/">All ${ALL.length} projects${icon('arrow-right')}</a><a class="go" href="${TIPS.links[0][0]}">100 Flutter tips, 2,925 stars${icon('arrow-up-right')}</a>${posts.length ? `<a class="go" href="/blog/">${posts.length === 1 ? 'The blog' : `The blog, ${posts.length} posts`}${icon('arrow-right')}</a>` : ''}</p></section>
 ${contact}
 </main>`, { title: 'Laxman Bhattarai | Mobile engineer, Flutter and Android', text: 'Laxman Bhattarai builds mobile apps in Flutter and native Android, from the first screen to the store, with AI agents where they help.', path: '/', image: `<link rel="preload" as="image" href="/home/img/hero-phone.webp" imagesrcset="/home/img/hero-phone-s.webp 640w, /home/img/hero-phone.webp 1200w" imagesizes="${HERO}" fetchpriority="high">` });
 
