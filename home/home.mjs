@@ -20,7 +20,7 @@ const NUMBERS = [['8+', 'years building mobile apps'], ['11,600+', 'hours worked
    screen: a real screen of the app in img/, with what it shows and where it comes from. */
 const CLIENTS = [
   { drawing: 'yellowq', name: 'yellowQ', what: 'Field crews open their work orders, take photos and collect signatures, even where there is no signal.', more: 'I lead its mobile work, in Flutter for Android and iPhone.', mine: '', links: [[`${PLAY}nl.yellowq`, 'Google Play'], ['https://apps.apple.com/us/app/yellowq-fsm/id1573949443', 'App Store']],
-    screen: { file: 'yellowq-screen.webp', width: 480, height: 1047, alt: 'A work order in the yellowQ app: the job is done, with its time and place, and buttons for photos, hours, tools and a signature.', from: 'From its page on Google Play' } },
+    screen: { file: 'yellowq-screen.webp', width: 480, height: 1047, alt: 'A work order in the yellowQ app: the job is done, with its time and place, and buttons for photos, hours, tools and a signature.', from: 'From Google Play' } },
   { drawing: 'toyanath-patro', name: 'Toyanath Patro', what: 'A Nepali calendar that works offline and turns Nepali dates into AD.', more: 'More than 100,000 downloads on Google Play. From my years at Gurkha Technology.', mine: '', links: [[`${PLAY}com.toyanathpatro.gurkha`, 'Google Play']] },
   { drawing: 'goalnepal', name: 'GoalNepal', what: 'The app of Nepal’s football site: news, matches and expert views.', more: '', mine: '', links: [['https://goalnepal.com/', 'The site']] },
   { drawing: 'kazeel', name: 'Kazeel', what: 'People finish small tasks, like surveys, and earn rewards they can turn into cash.', more: '', mine: '', links: [['https://app.kazeel.com/a/', 'Open Kazeel']] },
@@ -66,12 +66,14 @@ const about = (p) => `<h3>${e(p.name)}</h3><p class="what">${e(p.what)}</p>${[p.
 /* wide: the drawing, a real screen and the words side by side. tall: the drawing on top, the screen and the words under it. */
 const wide = (p, n) => `<article class="wide${p.screen ? ' three' : ''}${n % 2 ? ' flip' : ''}">${art(p.drawing)}${p.screen ? screen(p.screen) : ''}<div class="tx">${about(p)}</div></article>`;
 const tall = (p) => `<article class="tall">${art(p.drawing)}${p.screen ? `<div class="beside">${screen(p.screen)}<div class="tx">${about(p)}</div></div>` : about(p)}</article>`;
+/* slim: a small drawing beside the words */
+const slim = (p) => `<article class="slim">${art(p.drawing)}<div class="tx">${about(p)}</div></article>`;
 const who = (r) => `<figcaption class="who">${r.photo ? `<img class="headshot" src="/home/img/${e(r.photo)}" alt="" width="152" height="152" loading="lazy">` : ''}<div>${r.by ? `<p class="by">${e(r.by)}</p>` : ''}<p class="job">${e(r.job)}</p><span class="stars">${star.repeat(5)}<b>5.0</b></span></div></figcaption>`;
 const review = (r) => `<figure class="R white rev"><blockquote>“${e(r.words)}”</blockquote>${who(r)}</figure>`;
 const ALL = [...CLIENTS, ...OWN, ...AI, TIPS, ...MORE];
 
 const contact = `<div class="wrap"><section id="contact" class="R dark end"><div><h2>Have an app to build?</h2><p>I’m open to senior and lead remote roles, and to short projects. Email reaches me first.</p>${EMAIL ? `<p class="reach"><a class="R orange btn mail" href="${MAIL}">${line('mail')}${codes(EMAIL)}</a></p>` : ''}<p class="ways">${PHONE ? `<a href="${CALL}">Call ${codes(PHONE.replace('+977', '+977 '))}</a>` : ''}<a href="${UPWORK}">Hire on Upwork</a></p></div>
-<div class="clock"><div id="ktmbox" hidden><b id="ktm"></b><span>my time in Kathmandu</span></div><p class="diff">Nine to five in Kathmandu is the morning in Europe, and I’m used to working with US teams.</p></div></section></div>`;
+<div class="R white card"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><p class="by">${SITE.name}</p><p>Nine to five in Kathmandu covers the morning in Europe, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></section></div>`;
 
 const frame = (body, { title, text, path, image = '' }) => `<!doctype html>
 <html lang="en">
@@ -101,12 +103,12 @@ const HERO = '(max-width:720px) 92vw, 500px';
 
 /* "posts" are the published ones, newest first */
 export const home = (posts) => frame(`<main>
-<div class="wrap hero"><div><h1>Mobile apps, from first screen to store.</h1><p class="lead">I’m Laxman, a mobile engineer in Kathmandu. Eight years of Flutter and native Android, and I build with AI agents where they help.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div></div>
+<div class="wrap hero"><div><h1><span>Mobile apps,</span> <span>from first screen</span> <span>to store.</span></h1><p class="lead">I’m Laxman, a mobile engineer in Kathmandu. Eight years of Flutter and native Android, and I build with AI agents where they help.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div></div>
 <div class="pic" role="img" aria-label="A plane takes off out of a phone screen, with an AI tile and a code tile beside it."><img src="/home/img/hero-phone.webp" srcset="/home/img/hero-phone-s.webp 640w, /home/img/hero-phone.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085" fetchpriority="high"><img class="plane" style="opacity:0" src="/home/img/hero-plane.webp" srcset="/home/img/hero-plane-s.webp 640w, /home/img/hero-plane.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085"></div></div>
 <div class="wrap"><div class="R white nums">${NUMBERS.map(([n, t]) => `<div><b data-count>${n}</b><span>${t}</span></div>`).join('')}</div></div>
 <section id="main" class="wrap"><h2>Apps I’ve worked on for clients</h2><p class="sub">I’ve led mobile teams at yellowQ and Greenplay, and built apps at Gurkha Technology.</p>
 ${CLIENTS.slice(0, 2).map(wide).join('\n')}
-<div class="two small">${CLIENTS.slice(2).map(tall).join('')}</div></section>
+<div class="two small">${CLIENTS.slice(2).map(slim).join('')}</div></section>
 <section id="own" class="wrap"><h2>And apps of my own</h2><p class="sub">Both built in Flutter.</p>
 <div class="two">${OWN.slice(0, 2).map(tall).join('')}</div></section>
 <section id="reviews" class="wrap"><h2>What clients say</h2><p class="sub">In their own words, on Upwork.</p>
@@ -115,7 +117,7 @@ ${CLIENTS.slice(0, 2).map(wide).join('\n')}
 <section id="ai" class="wrap"><h2>AI that people stay in charge of</h2><p class="sub">The AI does the work, and a person keeps the last word.</p>
 <div class="two">${AI.map(tall).join('')}</div></section>
 <section id="more" class="wrap"><h2>More of my work</h2>
-<div class="four">${[TIPS, OWN[2], OWN[3], MORE[0]].map((p) => tall({ ...p, more: '' })).join('')}</div><p class="all"><a class="go" href="/work/">All ${ALL.length} projects${icon('arrow-right')}</a>${posts.length ? `<a class="go" href="/blog/">${posts.length === 1 ? 'The blog' : `The blog, ${posts.length} posts`}${icon('arrow-right')}</a>` : ''}</p></section>
+<div class="four">${[TIPS, OWN[2], OWN[3], MORE[0]].map((p) => tall({ ...p, more: '' })).join('')}</div><p class="all links"><a class="go" href="/work/">All ${ALL.length} projects${icon('arrow-right')}</a>${posts.length ? `<a class="go" href="/blog/">${posts.length === 1 ? 'The blog' : `The blog, ${posts.length} posts`}${icon('arrow-right')}</a>` : ''}</p></section>
 ${contact}
 </main>`, { title: 'Laxman Bhattarai | Mobile engineer, Flutter and Android', text: 'Laxman Bhattarai builds mobile apps in Flutter and native Android, from the first screen to the store, with AI agents where they help.', path: '/', image: `<link rel="preload" as="image" href="/home/img/hero-phone.webp" imagesrcset="/home/img/hero-phone-s.webp 640w, /home/img/hero-phone.webp 1200w" imagesizes="${HERO}" fetchpriority="high">` });
 

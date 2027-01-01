@@ -12,6 +12,6 @@ const box = document.getElementById('ktmbox'), HERE = 'Asia/Kathmandu';
 function tick() {
   const now = new Date(), hour = Number(now.toLocaleTimeString('en-GB', { hour: '2-digit', timeZone: HERE }));
   box.hidden = hour < 7 || hour > 22;
-  box.firstElementChild.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: HERE });
+  document.getElementById('ktm').textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: HERE });
 }
 tick(); setInterval(tick, 20000);
