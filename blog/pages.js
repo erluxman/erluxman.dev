@@ -6,7 +6,7 @@ export const SITE = {
   address: 'https://erluxman.dev',
   repository: 'erluxman/erluxman.dev',
   name: 'Laxman Bhattarai',
-  about: 'Mobile engineer in Kathmandu. I build and rescue Flutter and Android apps.',
+  about: 'Mobile engineer in Kathmandu. I build apps in Flutter and native Android.',
   hire: 'https://www.upwork.com/freelancers/erluxman',
   title: 'Notes on building apps',
   lead: 'Android, Flutter & Kotlin, including the full “100 Days of Flutter” series.',
@@ -23,9 +23,9 @@ const url = (slug) => `/blog/${slug}/`;
 
 // A post's picture: a drawing from art/drawings.js, a picture file, or, without a "cover" line, a rubber tile with a word of the title.
 // Seven drawings also have a finished picture in covers.json, and "share" is that picture for the card other sites show beside a link. A post shows that one until it changes a value.
-export function cover(p, covers, live) {
+export function cover(p, covers, live, first = live) {
   const c = finished(p, covers);
-  if (c) return `<div class="art" role="img" aria-label="${escape(c.alt)}"><img src="${escape(c.src)}" alt="" width="1200" height="900" decoding="async">${c.words}</div>`;
+  if (c) return `<div class="art" role="img" aria-label="${escape(c.alt)}"><img src="${escape(c.src)}" srcset="${escape(c.src.replace('.webp', '-s.webp'))} 640w, ${escape(c.src)} 1200w" sizes="(max-width:720px) 94vw, ${live ? '1100px' : '560px'}" alt="" width="1200" height="900" decoding="async"${first ? ' fetchpriority="high"' : ' loading="lazy"'}>${c.words}</div>`;
   if (isDrawing(p.cover)) return art(p, live);
   if (p.cover && /[./]/.test(p.cover)) return `<div class="R dark photo"><img src="${escape(picture(p.cover))}" alt="" decoding="async"></div>`;
   const title = p.title || 'Untitled', word = title.split(/\s+/).find((w) => w.length > 3) || title;
@@ -46,7 +46,7 @@ export function front(posts, covers) {
     return `<section class="wrap"><h2>${words(name)}</h2><p class="sub">${part.length} posts, from ${date(part[0].date)} to ${date(part.at(-1).date)}. Press a key to open one.</p><div class="keys">${part.map((p, n) => `<a class="R ${['blue', 'cyan', 'sky'][(n * 2 + Math.floor(n / 5)) % 3]} key" href="${url(p.slug)}" aria-label="${escape(p.title)}">${escape(label(p))}</a>`).join('')}</div></section>`;
   };
   return `<div class="wrap bhead"><h1>${SITE.title}</h1><p class="lead">${escape(SITE.lead)}</p></div>
-<div class="wrap"><article class="R white feat"><div class="cell">${cover(newest, covers)}</div><div><p class="meta">Newest, ${meta(newest)}</p><h2><a href="${url(newest.slug)}">${words(newest.title)}</a></h2><p class="dek">${words(newest.description)}</p><a class="R dark btn" href="${url(newest.slug)}" aria-hidden="true" tabindex="-1">Read it${icon('arrow-right')}</a></div></article></div>
+<div class="wrap"><article class="R white feat"><div class="cell">${cover(newest, covers, false, true)}</div><div><p class="meta">Newest, ${meta(newest)}</p><h2><a href="${url(newest.slug)}">${words(newest.title)}</a></h2><p class="dek">${words(newest.description)}</p><a class="R dark btn" href="${url(newest.slug)}" aria-hidden="true" tabindex="-1">Read it${icon('arrow-right')}</a></div></article></div>
 ${series.map(row).join('\n')}
 ${single.length ? `<section class="wrap"><h2>Everything else</h2><div class="two">${single.map((p) => card(p, covers)).join('')}</div></section>` : ''}`;
 }
@@ -85,7 +85,7 @@ export function page(body, { title, description = '', path, image = SITE.share, 
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css">${head}
+<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css"><link rel="modulepreload" href="/blog/motion.js">${head}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the post</a>

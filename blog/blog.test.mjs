@@ -200,5 +200,18 @@ test('every page has a picture to show beside a link, and the picture is there',
   execFileSync('node', ['build.mjs'], { cwd: root, stdio: 'pipe' });
   const pages = ['', 'blog', ...readdirSync(join(here, 'posts')).map((f) => join('blog', f.replace(/\.md$/, '')))].filter((p) => existsSync(join(site, p, 'index.html')));
   assert.ok(pages.length > 20);
-  for (const p of pages) { const [, image] = readFileSync(join(site, p, 'index.html'), 'utf8').match(/property="og:image" content="https:\/\/erluxman\.dev([^"]+)"/) ?? []; assert.ok(image && existsSync(join(site, image)), `${p || 'home'}: ${image}`); }
+  for (const p of [...pages, 'work']) { const [, image] = readFileSync(join(site, p, 'index.html'), 'utf8').match(/property="og:image" content="https:\/\/erluxman\.dev([^"]+)"/) ?? []; assert.ok(image && existsSync(join(site, image)), `${p || 'home'}: ${image}`); }
+});
+test('a finished page carries its styles, and its pictures and fonts have a fingerprint and are there', () => {
+  const site = join(here, '..', 'dist');
+  for (const p of ['', 'work', 'blog', 'blog/change-notifier']) {
+    const html = readFileSync(join(site, p, 'index.html'), 'utf8');
+    assert.ok(!html.includes('rel="stylesheet"') && html.includes('<style>'), p);
+    const files = [...html.matchAll(/(?<!erluxman\.dev)(\/(?:home\/img|blog\/(?:assets|covers|media))\/[\w.-]+)(\?v=[0-9a-f]{8})?/g)];
+    assert.ok(files.length > 5); for (const [, file, mark] of files) assert.ok(mark && existsSync(join(site, file)), `${p}: ${file}`);
+  }
+});
+test('the email address and the phone number stand on the page only as codes', () => {
+  const html = readFileSync(join(here, '..', 'dist', 'index.html'), 'utf8');
+  assert.ok(html.includes('href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;')); assert.ok(!/mailto:|tel:|\w@\w+\.\w/.test(html));
 });

@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const points = Array.from({ length: 33 }, (_, n) => { const t = n / 32; return n === 32 ? 1 : +(1 - Math.exp(-6.2 * t) * Math.cos(8.6 * t)).toFixed(3); });
 const spring = CSS.supports('transition-timing-function', `linear(${points.join()})`) ? `linear(${points.join()})` : 'cubic-bezier(.2,1.4,.4,1)';
 const MOVES = '.R, .art';
-let eye;
+let eye, rest;
 
 function arrive(el, order) {
   el.classList.remove('wait');
@@ -32,6 +32,9 @@ function count(el) {
 /* call it again after new cards are put in "root" */
 export function slideIn(root = document) {
   if (calm.matches || !('IntersectionObserver' in window)) return;
+  // a drawing out of sight rests, so a weak phone only moves what you see
+  rest ??= new IntersectionObserver((seen) => seen.forEach((s) => s.target.classList.toggle('far', !s.isIntersecting)), { rootMargin: '80px' });
+  root.querySelectorAll('.art').forEach((el) => rest.observe(el));
   eye ??= new IntersectionObserver((seen) => {
     seen.filter((s) => s.isIntersecting).forEach((s, n) => { eye.unobserve(s.target); arrive(s.target, Math.min(n, 5)); });
   }, { rootMargin: '0px 0px -7% 0px' });
@@ -78,7 +81,7 @@ export async function takeOff(scene, plane) {
       hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '6px -12px', rotate: '1.6deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
     }, () => {});
   };
-  new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) flew = false; fly(); }, { threshold: [0, 0.35] }).observe(scene);
+  new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) { flew = false; hover?.pause(); } else hover?.play(); fly(); }, { threshold: [0, 0.35] }).observe(scene);
   document.addEventListener('visibilitychange', fly);
 }
 
