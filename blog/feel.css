@@ -1,8 +1,8 @@
 /* How high the rubber stands and how much it moves, for the whole site: home, projects, blog and form.
    Change a line here and everything follows. Before the calmer version of January 2027 they were the ones in brackets. */
 :root{
-  --lift:.667;          /* height: side wall, bevel and shadow together (1). 0 is flat */
-  --breath:2.25px;      /* how far a settled drawing floats up and down (9px) */
+  --lift:0;          /* height: side wall, bevel and shadow together (1). 0 is flat */
+  --breath:60px;      /* how far a settled drawing floats up and down (9px) */
   --breath-time:3.4s;   /* how long one float takes (3.4s) */
   --arrive-side:37.5px; /* how far a card comes in from the left or the right (150px), less on a narrow screen */
   --arrive-up:17.5px;   /* how far it rises while it comes in (70px) */
