@@ -8,3 +8,9 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# The form for posts: not for search engines, and never inside another site's page.
+/blog/write/*
+  X-Robots-Tag: noindex
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer

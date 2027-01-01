@@ -18,9 +18,9 @@ function pick(shelf, title) {
   const card = (name, html, on, act) => { const b = make('button', { type: 'button', className: 'pic', onclick: act }, make('span', { className: 'mini', innerHTML: html, ariaHidden: 'true' }), name); b.setAttribute('aria-pressed', on); return b; };
   const own = '<div class="R purple tile"><span class="R white">Yours</span></div>';
   $('studio-pick').replaceChildren(
-    ...Object.entries(DRAWINGS).map(([name, d]) => card(d.name, cover(now.cover === name ? now : { cover: name }, shelf.covers), now.cover === name, () => edit(name))),
+    ...Object.entries(DRAWINGS).map(([name, d]) => card(d.name, shelf.show(cover(now.cover === name ? now : { cover: name }, shelf.covers)), now.cover === name, () => edit(name))),
     card('A word from the title', cover({ title }, {}), !now.cover, () => done({})),
-    card('My own picture', now.cover && !isDrawing(now.cover) ? cover(now, {}) : own, !!now.cover && !isDrawing(now.cover), () => done('own')),
+    card('My own picture', now.cover && !isDrawing(now.cover) ? shelf.show(cover(now, {})) : own, !!now.cover && !isDrawing(now.cover), () => done('own')),
   );
   $('studio-pick').scrollTop = 0; $('studio-pick').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
 }

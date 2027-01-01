@@ -1,14 +1,11 @@
 // Reads the posts and pictures from disk. The build and the editor both use it, so both show the same thing.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { frontMatter, render } from './engine/rubber-md.js';
-import { needsShare, shareName, validDate } from './pages.js';
-import { isDrawing } from './art/drawings.js';
+import { render } from './engine/rubber-md.js';
+import { check as checked, PICTURE } from './check.js';
 
 export const here = dirname(fileURLToPath(import.meta.url));
-export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const PICTURE = /^[a-z0-9][\w-]*\.(?:webp|png|jpe?g|gif|avif)$/i;
 export const covers = () => JSON.parse(readFileSync(join(here, 'covers.json'), 'utf8'));
 export const postFile = (slug) => join(here, 'posts', `${slug}.md`);
 
@@ -46,24 +43,8 @@ export function pictures() {
   return sizes;
 }
 
-/* the files in media/ that a post uses, and what is wrong with the post */
-export function check(slug, source) {
-  const { meta } = frontMatter(source), { html } = render(source, { base: '/blog/posts/', sizes: pictures() }), trouble = [], used = new Set();
-  if (!SLUG.test(slug)) trouble.push('The address may hold only small letters, numbers and hyphens.');
-  if (!meta.title) trouble.push('The post has no title.');
-  if (!validDate(meta.date)) trouble.push('The date is missing, or is not written like 2027-01-02.');
-  if (meta.cover && !/[./]/.test(meta.cover) && !isDrawing(meta.cover)) trouble.push(`There is no drawing named "${meta.cover}".`);
-  const sources = [...html.matchAll(/<(?:img|source)\b[^>]*?\bsrc(?:set)?="([^"]+)"/g)].map((m) => m[1]);
-  if (meta.cover && /[./]/.test(meta.cover) && !/^https?:/.test(meta.cover)) sources.push(`/blog/media/${meta.cover.split('/').pop()}`);
-  for (const src of sources) {
-    if (/^https?:/.test(src)) continue;
-    const name = src.startsWith('/blog/media/') ? src.slice(12) : null;
-    if (name && PICTURE.test(name) && existsSync(join(here, 'media', name))) used.add(name);
-    else trouble.push(`Picture not found: ${src}`);
-  }
-  if (needsShare(meta, covers()) && existsSync(join(here, 'media', shareName(slug)))) used.add(shareName(slug));
-  return { trouble, pictures: [...used] };
-}
+/* a post checked against the pictures on disk */
+export const check = (slug, source) => checked(slug, source, { sizes: pictures(), covers: covers() });
 
 /* all posts, newest first */
 export function library() {

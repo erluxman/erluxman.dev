@@ -4,6 +4,7 @@ import { art, changed, isDrawing } from './art/drawings.js';
 
 export const SITE = {
   address: 'https://erluxman.dev',
+  repository: 'erluxman/erluxman.dev',
   name: 'Laxman Bhattarai',
   about: 'Mobile engineer in Kathmandu. I build and rescue Flutter and Android apps.',
   hire: 'https://www.upwork.com/freelancers/erluxman',
@@ -63,8 +64,11 @@ ${mates.length > 1 ? `<nav class="pager" aria-label="More in this series">${go(n
 ${p.series || !next.length ? '' : `<section class="wrap nxt"><h2>Read next</h2><div class="two">${next.map((q) => card(q, covers)).join('')}</div></section>`}`;
 }
 
+/* /blog/?blog=new opens the form for a new post, and /blog/?blog=<address> opens that post in it */
+export const TO_FORM = '<script>if(/[?&]blog=/.test(location.search))location.replace("/blog/write/"+location.search)</script>';
+
 /* the whole page around "body" */
-export function page(body, { title, description = '', path, image, kind = 'website' }) {
+export function page(body, { title, description = '', path, image, kind = 'website', head = '' }) {
   const full = title ? `${title} | ${SITE.name}` : `Blog | ${SITE.name}`, e = escape;
   return `<!doctype html>
 <html lang="en">
@@ -78,7 +82,7 @@ export function page(body, { title, description = '', path, image, kind = 'websi
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css">
+<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css">${head}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the post</a>

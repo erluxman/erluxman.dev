@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write | erluxman.dev</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="desk" content="site">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data: https:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/editor/editor.css">
 </head>
@@ -13,8 +17,12 @@
 <label class="sr" for="pick">Open a post</label><select id="pick" class="R white"></select>
 <button id="new" type="button" class="R white btn">New post</button>
 <p id="say" role="status"></p>
+<button id="forget" type="button" class="plain" hidden>Forget my key</button>
+<button id="discard" type="button" class="plain" hidden>Throw draft away</button>
+<button id="latest" type="button" class="plain" hidden>Get latest</button>
 <button id="save" type="button" class="R white btn">Save</button>
-<button id="publish" type="button" class="R orange btn">Publish</button>
+<button id="publish" type="button" class="R white btn" hidden>Publish</button>
+<button id="send" type="button" class="R orange btn">Open pull request</button>
 </header>
 <div class="desk">
 <form id="form" autocomplete="off">
@@ -33,7 +41,7 @@
 </form>
 <section class="look" aria-label="How it will look"><div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-w="">Computer</button><button type="button" aria-pressed="false" data-w="390">Phone</button></div><iframe id="look" title="How the post will look"></iframe></section>
 </div>
-<dialog id="ask" class="R white" aria-labelledby="ask-title"><h2 id="ask-title"></h2><div id="ask-body"></div><div class="acts"><button id="ask-no" type="button" class="R white btn">Not yet</button><button id="ask-yes" type="button" class="R orange btn">Publish now</button></div></dialog>
+<dialog id="ask" class="R white" aria-labelledby="ask-title"><h2 id="ask-title"></h2><div id="ask-body"></div><div class="acts"><button id="ask-no" type="button" class="R white btn">Not yet</button><button id="ask-yes" type="button" class="R orange btn"></button></div></dialog>
 <dialog id="studio" class="R white studio" aria-labelledby="studio-title">
 <header><h2 id="studio-title"></h2><button id="studio-close" type="button" class="R dark round" aria-label="Close without changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
 <div id="studio-pick" class="shelf"></div>

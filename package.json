@@ -8,34 +8,18 @@
     "node": ">=25"
   },
   "scripts": {
-    "dev": "vite",
-    "write": "node blog/editor/server.mjs",
+    "dev": "node blog/editor/server.mjs",
+    "write": "node blog/editor/server.mjs write",
     "test": "node --test blog/blog.test.mjs",
-    "build": "tsc -b && vite build && node blog/build.mjs",
+    "build": "node build.mjs",
     "lint": "eslint .",
-    "preview:local": "vite preview",
     "deploy": "pnpm build && wrangler pages deploy dist --project-name=erluxman-dev --branch=main --commit-dirty=true",
     "deploy:preview": "pnpm build && wrangler pages deploy dist --project-name=erluxman-dev --branch=preview --commit-dirty=true"
   },
-  "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-router-dom": "^7.6.0"
-  },
   "devDependencies": {
     "@eslint/js": "^9.28.0",
-    "@tailwindcss/vite": "^4.1.8",
-    "@types/react": "^19.1.6",
-    "@types/react-dom": "^19.1.5",
-    "@vitejs/plugin-react": "^4.5.1",
     "eslint": "^9.28.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.2.0",
-    "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.33.1",
-    "vite": "^6.3.5",
     "wrangler": "^4"
   }
 }

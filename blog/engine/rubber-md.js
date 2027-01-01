@@ -115,7 +115,7 @@ const MARK = /^( {0,3})([-*+]|\d{1,4}[.)])( +|$)(.*)$/;
 function list(lines, start, ctx) {
   const first = lines[start].match(MARK), ordered = /\d/.test(first[2]);
   const items = [];
-  let i = start, loose = false;
+  let i = start;
   while (i < lines.length) {
     const m = lines[i].match(MARK);
     if (!m || /\d/.test(m[2]) !== ordered || /^ {0,3}([-*_])( *\1){2,}\s*$/.test(lines[i])) break;
@@ -125,7 +125,7 @@ function list(lines, start, ctx) {
       if (!line.trim()) {
         let next = i;
         while (next < lines.length && !lines[next].trim()) next++;
-        if (next < lines.length && lines[next].match(/^ */)[0].length >= Math.min(inset, 2)) { item.push(''); loose = true; continue; }
+        if (next < lines.length && lines[next].match(/^ */)[0].length >= Math.min(inset, 2)) { item.push(''); continue; }
         break;
       }
       if (pad >= Math.min(inset, 2)) item.push(line.slice(Math.min(pad, inset)));
