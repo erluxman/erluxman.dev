@@ -11,7 +11,7 @@
     "dev": "vite",
     "write": "node blog/editor/server.mjs",
     "test": "node --test blog/blog.test.mjs",
-    "build": "tsc -b && vite build && node blog/build.mjs && node blog/try.mjs",
+    "build": "tsc -b && vite build && node blog/build.mjs",
     "lint": "eslint .",
     "preview:local": "vite preview",
     "deploy": "pnpm build && wrangler pages deploy dist --project-name=erluxman-dev --branch=main --commit-dirty=true",
