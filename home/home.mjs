@@ -73,8 +73,8 @@ export const home = (posts) => `<!doctype html>
 <title>${words.title}</title>
 <meta name="description" content="${words.text}">
 <link rel="canonical" href="${SITE.address}/">
-<meta property="og:title" content="${words.title}"><meta property="og:description" content="${words.text}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE.address}/">
-<meta name="twitter:card" content="summary"><meta name="twitter:creator" content="@erluxman">
+<meta property="og:title" content="${words.title}"><meta property="og:description" content="${words.text}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE.address}/"><meta property="og:image" content="${SITE.address}${SITE.share}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/home/img/hero-phone.webp" as="image">
 <link rel="stylesheet" href="/home/home.css"><link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/motion.css">

@@ -195,3 +195,10 @@ test('on the site a changed post keeps its letters, and a try that stopped halfw
   gh.broken = false; const done = await desk.propose('old'); assert.equal(done.number, 9); assert.equal(gh.pulls[0].title, 'Changed post: Old'); await assert.rejects(desk.propose('old'), /nothing new/);
   const late = onTheSite(); await late.desk.shelf(); late.key.set(KEY); const was = await late.desk.post('old'); await late.desk.keep('old', was.source.replace('words', 'mine'), was.version); await late.hub.write('main', 'blog/posts/old.md', 'theirs'); await assert.rejects(late.desk.propose('old'), /changed on GitHub since/); assert.deepEqual([...late.hub.refs.keys()], ['main']);
 });
+test('every page has a picture to show beside a link, and the picture is there', () => {
+  const root = join(here, '..'), site = join(root, 'dist');
+  execFileSync('node', ['build.mjs'], { cwd: root, stdio: 'pipe' });
+  const pages = ['', 'blog', ...readdirSync(join(here, 'posts')).map((f) => join('blog', f.replace(/\.md$/, '')))].filter((p) => existsSync(join(site, p, 'index.html')));
+  assert.ok(pages.length > 20);
+  for (const p of pages) { const [, image] = readFileSync(join(site, p, 'index.html'), 'utf8').match(/property="og:image" content="https:\/\/erluxman\.dev([^"]+)"/) ?? []; assert.ok(image && existsSync(join(site, image)), `${p || 'home'}: ${image}`); }
+});

@@ -10,6 +10,9 @@ export const SITE = {
   hire: 'https://www.upwork.com/freelancers/erluxman',
   title: 'Notes on building apps',
   lead: 'Android, Flutter & Kotlin, including the full “100 Days of Flutter” series.',
+  // what other sites show beside a link to a page without a picture of its own: one for a series, and one for all the rest
+  share: '/home/img/share.jpg',
+  seriesShare: { '100 Days of Flutter': '/blog/covers/awesome-flutter-tips-share.jpg' },
 };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 export const validDate = (iso) => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') && !Number.isNaN(Date.parse(iso));
@@ -19,7 +22,7 @@ const words = (t = '') => escape(t).replace(/`([^`]+)`/g, '$1');
 const url = (slug) => `/blog/${slug}/`;
 
 // A post's picture: a drawing from art/drawings.js, a picture file, or, without a "cover" line, a rubber tile with a word of the title.
-// Seven drawings also have a finished picture in covers.json. A post shows that one until it changes a value.
+// Seven drawings also have a finished picture in covers.json, and "share" is that picture for the card other sites show beside a link. A post shows that one until it changes a value.
 export function cover(p, covers, live) {
   const c = finished(p, covers);
   if (c) return `<div class="art" role="img" aria-label="${escape(c.alt)}"><img src="${escape(c.src)}" alt="" width="1200" height="900" decoding="async">${c.words}</div>`;
@@ -68,7 +71,7 @@ ${p.series || !next.length ? '' : `<section class="wrap nxt"><h2>Read next</h2><
 export const TO_FORM = '<script>if(/[?&]blog=/.test(location.search))location.replace("/blog/write/"+location.search)</script>';
 
 /* the whole page around "body" */
-export function page(body, { title, description = '', path, image, kind = 'website', head = '' }) {
+export function page(body, { title, description = '', path, image = SITE.share, kind = 'website', head = '' }) {
   const full = title ? `${title} | ${SITE.name}` : `Blog | ${SITE.name}`, e = escape;
   return `<!doctype html>
 <html lang="en">
@@ -78,8 +81,8 @@ export function page(body, { title, description = '', path, image, kind = 'websi
 <title>${e(full)}</title>
 <meta name="description" content="${e(description)}">
 <link rel="canonical" href="${SITE.address}${e(path)}">
-<meta property="og:title" content="${e(title || SITE.title)}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="${kind}"><meta property="og:url" content="${SITE.address}${e(path)}">${image ? `<meta property="og:image" content="${e(/^https?:/.test(image) ? image : SITE.address + image)}">` : ''}
-<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="twitter:creator" content="@erluxman">
+<meta property="og:title" content="${e(title || SITE.title)}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="${kind}"><meta property="og:url" content="${SITE.address}${e(path)}"><meta property="og:image" content="${e(/^https?:/.test(image) ? image : SITE.address + image)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css">${head}
@@ -97,4 +100,4 @@ export function page(body, { title, description = '', path, image, kind = 'websi
 // The picture that other sites show beside a link. The editor saves one for a drawing when the post is saved.
 export const shareName = (slug) => `${slug}-share.webp`;
 export const needsShare = (p, covers) => isDrawing(p.cover) && !finished(p, covers);
-export const coverImage = (p, covers, sizes) => finished(p, covers)?.src ?? (needsShare(p, covers) ? (sizes[`/blog/media/${shareName(p.slug)}`] ? `/blog/media/${shareName(p.slug)}` : null) : p.cover && /[./]/.test(p.cover) ? picture(p.cover) : null);
+export const coverImage = (p, covers, sizes) => finished(p, covers)?.share ?? (needsShare(p, covers) ? (sizes[`/blog/media/${shareName(p.slug)}`] ? `/blog/media/${shareName(p.slug)}` : null) : p.cover && /[./]/.test(p.cover) ? picture(p.cover) : null) ?? SITE.seriesShare[p.series] ?? SITE.share;
