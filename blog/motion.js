@@ -91,7 +91,7 @@ export async function takeOff(scene, plane) {
 }
 
 /* ---------- the buddy ---------- */
-const MAIL = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>', UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
+const MAIL = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>', UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', OUT = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>';
 const svg = (path) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 const go = (top) => scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
 const bottom = () => document.documentElement.scrollHeight - innerHeight;
@@ -110,7 +110,7 @@ export function buddy({ hire }) {
 
   const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
   pet.innerHTML = `<div class="buddy-body"><i class="buddy-tip up"></i><i class="buddy-tip down"></i><div class="R orange buddy-head"><i class="buddy-eye"><b></b></i><i class="buddy-eye"><b></b></i></div></div>
-<div class="buddy-keys"><span class="R white" data-k="a"><b>A</b>${svg(UP)}<em>Top</em></span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}<em>Bottom</em></span><span class="R dark" data-k="d"><b>D</b>${svg(MAIL)}<em>Hire me</em></span></div>`;
+<div class="buddy-keys"><span class="R white" data-k="a"><b>A</b>${svg(UP)}<em>Top</em></span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}<em>Bottom</em></span><span class="R dark" data-k="d"><b>D</b>${svg(OUT)}<em>Hire me</em></span></div>`;
   document.body.append(pet, lifts);
   const keys = Object.fromEntries([...pet.querySelectorAll('[data-k]')].map((el) => [el.dataset.k, el]));
 
