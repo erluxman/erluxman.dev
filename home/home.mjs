@@ -34,7 +34,7 @@ const OWN = [
   { drawing: 'career-growth', name: 'Career Growth', what: 'Shows how far you are from the role you want, and what to do about it today.', more: 'Flutter and Rust. An AI agent can suggest, but never send.', links: [[`${STORE}/career-growth`, 'See the screens']] },
 ];
 const AI = [
-  { drawing: 'aira', name: 'Aira', what: 'Splits a job into small stages. An AI tool does each one, and you check it before the next begins.', more: 'Runs on your own computer and keeps its history in git. Open source.', links: [[`${GITHUB}/bridza`, 'Read the code']] },
+  { drawing: 'aira', name: 'Aira', what: 'Splits a job into small stages. An AI tool does each one, and you check it before the next begins.', more: 'Open source. Runs on your own computer, with its history in git.', links: [[`${GITHUB}/bridza`, 'Read the code']] },
   { drawing: 'skill-router', name: 'Skill Router Desktop', what: 'Replays what an AI coding agent did, like a film, so you see which instructions helped.', more: 'Pure Rust, and it reads 10 different AI coding tools.', links: [[`${STORE}/skill-router`, 'See how it works']] },
 ];
 const TIPS = { drawing: 'awesome-flutter-tips', name: 'Awesome Flutter Tips', what: 'A hundred short Flutter tips, one a day for a hundred days. Developers have starred it 2,925 times.', more: 'Free on GitHub since 2020, and forked 248 times.', links: [[`${GITHUB}/awesomefluttertips`, 'Read the tips']] };
@@ -60,19 +60,19 @@ const codes = (text) => [...text].map((c) => `&#${c.codePointAt(0)};`).join(''),
 const line = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name][0]}</svg>`;
 const star = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="#f45d28" stroke="#8a2a00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS.star[0]}</svg>`;
 const go = ([href, words]) => `<a class="go" href="${e(href)}">${e(words)}${icon('arrow-up-right')}</a>`;
-const art = (name) => `<div class="art" role="img" aria-label="${e(DRAWN[name].alt)}"><img src="/home/img/${name}.webp" srcset="/home/img/${name}-s.webp 640w, /home/img/${name}.webp 1200w" sizes="(max-width:720px) 94vw, 600px" alt="" width="1200" height="900" decoding="async" loading="lazy">${DRAWN[name].words}</div>`;
+const art = (name, size) => `<div class="art" role="img" aria-label="${e(DRAWN[name].alt)}"><img src="/home/img/${name}.webp" srcset="/home/img/${name}-s.webp 640w, /home/img/${name}.webp 1200w" sizes="(max-width:720px) 88vw, ${size}px" alt="" width="1200" height="900" decoding="async" loading="lazy">${DRAWN[name].words}</div>`;
 const screen = ({ file, width, height, alt, from, color }) => `<figure class="screen"><div class="shot" style="background:${color}"><div class="R dark phone"><img src="/home/img/${file}" alt="${e(alt)}" width="${width}" height="${height}" decoding="async" loading="lazy"></div></div><figcaption>${e(from)}</figcaption></figure>`;
 const about = (p) => `<div class="tx"><h3>${e(p.name)}</h3><p class="what">${e(p.what)}</p>${[p.more, p.mine].filter(Boolean).map((t) => `<p class="how">${e(t)}</p>`).join('')}<p class="links">${p.links.map(go).join('')}</p></div>`;
 /* unit: a card across the page with a real screen, the words and the drawing. card: the words over the drawing, in a card. tall: the same without the card */
-const unit = (p) => `<article class="R white unit">${about(p)}${screen(p.screen)}${art(p.drawing)}</article>`;
-const card = (p) => `<article class="R white one">${about(p)}${art(p.drawing)}</article>`;
-const tall = (p) => `<article class="tall">${about(p)}${art(p.drawing)}</article>`;
+const unit = (p) => `<article class="R white unit">${about(p)}${screen(p.screen)}${art(p.drawing, 400)}</article>`;
+const card = (p) => `<article class="R white one">${about(p)}${art(p.drawing, 340)}</article>`;
+const tall = (p) => `<article class="tall">${about(p)}${art(p.drawing, 600)}</article>`;
 const who = (r) => `<figcaption class="who">${r.photo ? `<img class="headshot" src="/home/img/${e(r.photo)}" alt="" width="152" height="152" loading="lazy">` : ''}<div>${r.by ? `<p class="by">${e(r.by)}</p>` : ''}<p class="job">${e(r.job)}</p><span class="stars">${star.repeat(5)}<b>5.0</b></span></div></figcaption>`;
 const review = (r) => `<figure class="R white rev"><blockquote>“${e(r.words)}”</blockquote>${who(r)}</figure>`;
 const ALL = [...CLIENTS, ...OWN, ...AI, TIPS, ...MORE];
 
 const contact = `<div class="wrap"><section id="contact" class="R dark end"><div><h2>Need a mobile engineer?</h2><p>I’m open to senior and lead roles, remote, and to client projects: a new app, or one that needs looking after. Write me a few lines about it.</p>${EMAIL ? `<p class="reach"><a class="R orange btn mail" href="${MAIL}">${line('mail')}${codes(EMAIL)}</a></p>` : ''}<p class="ways">${PHONE ? `<a class="R white btn" href="${CALL}">Call ${codes(PHONE.replace('+977', '+977 '))}</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></p></div>
-<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>Kathmandu, Nepal. I’m used to working with teams in Europe and the US.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
+<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>Kathmandu, Nepal. My day covers the morning in Europe, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
 
 const NAV = `<a href="/#main">Work</a><a href="/#reviews">Reviews</a><a href="/#ai">AI</a><a href="/work/">All projects</a><a href="/blog/">Blog</a>`;
 const frame = (body, { title, text, path, image = '' }) => `<!doctype html>
@@ -99,11 +99,11 @@ ${body}
 </body>
 </html>
 `;
-const HERO = '(max-width:720px) 92vw, 500px';
+const HERO = '(max-width:720px) 270px, 500px';
 
 /* "posts" are the published ones, newest first */
 export const home = (posts) => frame(`<main>
-<div class="wrap hero"><div><h1><span>Mobile apps,</span> <span>from first screen</span> <span>to store.</span></h1><p class="lead">I’m Laxman. I build Flutter and native Android apps, lead mobile teams, and look after apps once they are out, with AI agents where they help.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div><p class="open">Open to senior and lead remote roles, and to client projects. My day in Kathmandu covers the morning in Europe.</p></div>
+<div class="wrap hero"><div><h1><span>Mobile apps,</span> <span>from first screen</span> <span>to store.</span></h1><p class="lead">I’m Laxman. I build Flutter and native Android apps, lead mobile teams, and look after apps once they’re live, with AI where it helps.</p><div class="row">${EMAIL ? `<a class="R dark btn" href="${MAIL}">${line('mail')}Email me</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></div><p class="open">Open to senior and lead remote roles, and to client projects.</p></div>
 <div class="pic" role="img" aria-label="A plane takes off out of a phone screen, with an AI tile and a code tile beside it."><img src="/home/img/hero-phone.webp" srcset="/home/img/hero-phone-s.webp 640w, /home/img/hero-phone.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085" fetchpriority="high"><img class="plane" style="opacity:0" src="/home/img/hero-plane.webp" srcset="/home/img/hero-plane-s.webp 640w, /home/img/hero-plane.webp 1200w" sizes="${HERO}" alt="" width="1200" height="1085"></div></div>
 <div class="wrap"><div class="R white nums">${NUMBERS.map(([n, t]) => `<div><b data-count>${n}</b><span>${t}</span></div>`).join('')}</div></div>
 <section id="main" class="wrap"><h2>Apps I’ve worked on for clients</h2><p class="sub">I’ve led mobile teams at yellowQ and Greenplay, and built apps at Gurkha Technology.</p>
