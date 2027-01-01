@@ -13,7 +13,7 @@ createRoot(document.getElementById("root")!).render(
       </div>
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* The blog lives on its own subdomain: blog.erluxman.dev */}
+        {/* The blog at /blog is built from blog/ and is not part of this app */}
         <Route path="*" element={<Home />} />
       </Routes>
     </BrowserRouter>

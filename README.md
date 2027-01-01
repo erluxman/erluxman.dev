@@ -1,7 +1,7 @@
 # erluxman.dev
 
 Personal site of **Laxman Bhattarai** (erluxman) — the minimal hub linking to
-projects, socials, and (soon) a markdown blog.
+projects, socials, and a [markdown blog](blog/README.md) at `/blog`.
 
 - **Stack:** Vite + React 19 + TypeScript + Tailwind CSS v4
 - **Hosting:** Cloudflare Pages (project `erluxman-dev`), deployed via Wrangler
@@ -14,10 +14,19 @@ pnpm install
 pnpm dev            # http://localhost:5173
 ```
 
+## Write a post
+
+```bash
+pnpm write          # opens the editor at http://localhost:4321
+```
+
+Publish from there. [How the blog works](blog/README.md).
+
 ## Build & verify
 
 ```bash
 pnpm lint
+pnpm test           # the blog and its editor
 pnpm build
 pnpm preview:local
 ```

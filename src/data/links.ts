@@ -175,7 +175,7 @@ export const SOCIALS: SocialLink[] = [
   },
   { label: "GitHub", href: "https://github.com/erluxman" },
   { label: "Lux Store", href: "https://github.com/erluxman/luxstore" },
-  { label: "Blog", href: "https://blog.erluxman.dev" },
+  { label: "Blog", href: "/blog/" },
   { label: "X (@erluxman)", href: "https://x.com/erluxman" },
   {
     label: "Stack Overflow",

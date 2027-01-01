@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write | erluxman.dev</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/editor/editor.css">
+</head>
+<body>
+<header class="bar">
+<span class="R orange dot" aria-hidden="true"></span>
+<label class="sr" for="pick">Open a post</label><select id="pick" class="R white"></select>
+<button id="new" type="button" class="R white btn">New post</button>
+<p id="say" role="status"></p>
+<button id="save" type="button" class="R white btn">Save</button>
+<button id="publish" type="button" class="R orange btn">Publish</button>
+</header>
+<div class="desk">
+<form id="form" autocomplete="off">
+<div class="fields">
+<label class="full">Title<input id="title" required></label>
+<label class="full">One line under the title<input id="description"></label>
+<label>Address<span class="slug"><span>/blog/</span><input id="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false"></span></label>
+<label>Date<input id="date" type="date" required></label>
+<label>Picture on top<select id="cover"></select></label>
+<label>Series<input id="series" list="all-series" placeholder="None"><datalist id="all-series"></datalist></label>
+</div>
+<div class="blocks" id="blocks" role="toolbar" aria-label="Add to the post"></div>
+<label class="sr" for="text">The post, in markdown</label>
+<textarea id="text" spellcheck="true" placeholder="Write in markdown. Drop or paste a picture to add it."></textarea>
+<input id="file" type="file" accept="image/webp,image/png,image/jpeg,image/gif,image/avif" multiple hidden>
+</form>
+<section class="look" aria-label="How it will look"><div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-w="">Computer</button><button type="button" aria-pressed="false" data-w="390">Phone</button></div><iframe id="look" title="How the post will look"></iframe></section>
+</div>
+<dialog id="ask" class="R white" aria-labelledby="ask-title"><h2 id="ask-title"></h2><div id="ask-body"></div><div class="acts"><button id="ask-no" type="button" class="R white btn">Not yet</button><button id="ask-yes" type="button" class="R orange btn">Publish now</button></div></dialog>
+<script type="module" src="/blog/editor/editor.js"></script>
+</body>
+</html>

@@ -80,9 +80,7 @@ export default function Home() {
 
             <nav className="flex flex-wrap items-center gap-1.5 pr-11 sm:pr-0">
               <a
-                href="https://blog.erluxman.dev"
-                target="_blank"
-                rel="noreferrer"
+                href="/blog/"
                 className="text-ink-dim hover:text-ink hover:bg-surface2 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
               >
                 Blog
