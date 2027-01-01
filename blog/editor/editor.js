@@ -188,7 +188,7 @@ $('send').onclick = press('send', async () => {
   const { trouble, changed, into, pull } = await desk.proposal(slug); say('');
   if (trouble.length) return show('Not ready yet', [line('p', 'Fix this first:'), list(trouble)]);
   if (!changed.length) return show('Nothing new to send', [line('p', pull ? 'The pull request already has this version.' : 'The site already has this version.'), ...(pull ? [link(pull, 'Open the pull request')] : [])]);
-  const ask = () => show(pull ? 'Add this to the open pull request?' : 'Open a pull request?', [line('p', `These files go to GitHub, on a branch of their own. Nothing changes on the site until you merge it into ${into}.`), list(changed)], pull ? 'Add it' : 'Open pull request', send);
+  const ask = () => show(pull ? 'Add this to the open pull request?' : 'Open a pull request?', [line('p', `These files go to GitHub, on a branch of their own. Nothing changes on the site until you merge it${into === 'main' ? '' : ` into ${into}, which has the blog until it’s on main`}.`), list(changed)], pull ? 'Add it' : 'Open pull request', send);
   if (desk.key && !desk.key.get()) askKey(ask); else ask();
 });
 async function send() {

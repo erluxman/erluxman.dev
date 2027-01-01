@@ -13,7 +13,7 @@ for (const name of ['home.css', 'home.js', 'img']) cpSync(join(root, 'home', nam
 try {
   const posts = buildBlog(out);
   writeFileSync(join(out, 'index.html'), home(posts));
-  tryLocal(out); tryPage(out); // temporary: the form against a made-up GitHub, to look at it in a browser
+  tryAll(out, posts); tryLocal(out); tryPage(out); // temporary: the form against a made-up GitHub, to look at it in a browser
   console.log(`The site is built: the home page and ${posts.length} posts.`);
 } catch (error) { console.error(error.message); process.exit(1); }
 
@@ -45,4 +45,20 @@ window.fetch = async (a, m) => { if (!String(a).startsWith('/api/')) return real
     proposal: { trouble: [], changed: ['blog/posts/change-notifier.md'], into: 'drawings', pull: null }, propose: { address: 'https://github.com/erluxman/erluxman.dev/compare/drawings...post/change-notifier', finish: true } }[act] ?? { version: String(++n), trouble: [] }); };
 import('./editor.js');`);
   writeFileSync(join(b, 'try-local', 'index.html'), get('write/index.html').replace('/blog/editor/editor.js', '/blog/editor/try-local.js').replace('name="desk" content="site"', 'name="desk" content="computer"'));
+}
+
+function tryAll(out, posts) {
+  const pages = ['/', '/blog/', '/blog/write/?blog=new', ...posts.map((p) => `/blog/${p.slug}/`)];
+  mkdirSync(join(out, 'blog', 'try-all'), { recursive: true });
+  writeFileSync(join(out, 'blog', 'try-all', 'index.html'), `<!doctype html><title>checking</title><pre id="o"></pre><script>
+(async () => { const rows = []; let bad = 0;
+for (const page of ${JSON.stringify(pages)}) { const f = document.createElement('iframe'); f.style.cssText = 'width:1200px;height:800px'; const errors = [];
+  f.src = page; document.body.append(f); let w0 = null; const t = setInterval(() => { const w = f.contentWindow; if (w && w.location.href !== 'about:blank' && w.document !== w0) { w0 = w.document; w.addEventListener('error', (e) => errors.push(e.message || (e.target.src || e.target.href)), true); w.addEventListener('unhandledrejection', (e) => errors.push(String(e.reason))); } }, 1);
+  await new Promise((r) => f.addEventListener('load', r, { once: true })); await new Promise((r) => setTimeout(r, 700)); clearInterval(t);
+  const p = f.contentWindow.performance, n = p.getEntriesByType('navigation')[0], rs = p.getEntriesByType('resource'), fail = rs.filter((x) => x.responseStatus >= 400).map((x) => x.name);
+  const wide = f.contentDocument.documentElement.scrollWidth - f.contentDocument.documentElement.clientWidth, broken = [...f.contentDocument.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src);
+  if (errors.length || fail.length || broken.length || wide > 0) bad++;
+  rows.push([page, Math.round(n.loadEventEnd) + ' ms', Math.round(rs.reduce((s, x) => s + x.encodedBodySize, n.encodedBodySize) / 1024) + ' KB', rs.length + ' files', ...errors, ...fail, ...broken, wide > 0 ? 'too wide ' + wide : ''].join('  ')); f.remove(); }
+document.getElementById('o').textContent = 'finished, ' + bad + ' with trouble\\n' + rows.join('\\n'); })();
+</script>`);
 }
