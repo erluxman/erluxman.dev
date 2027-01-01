@@ -10,7 +10,7 @@ const trouble = posts.flatMap((p) => check(p.slug, p.source).trouble.map((t) => 
 if (trouble.length) { console.error(`The blog was not built.\n${trouble.join('\n')}`); process.exit(1); }
 
 const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
-for (const name of ['assets', 'covers', 'media', 'blog.css', 'blog.js', 'motion.css', 'motion.js', 'engine/rubber-md.css']) cpSync(join(here, name), join(out, name), { recursive: true });
+for (const name of ['assets', 'covers', 'media', 'blog.css', 'blog.js', 'motion.css', 'motion.js', 'engine/rubber-md.css', 'art/art.css']) cpSync(join(here, name), join(out, name), { recursive: true });
 write('.', page(front(posts, art), { description: SITE.lead, path: '/blog/' }));
-for (const p of posts) write(p.slug, page(article(p.slug, p.source, { posts, sizes, covers: art }), { title: p.title, description: p.description, path: `/blog/${p.slug}/`, image: coverImage(p, art), kind: 'article' }));
+for (const p of posts) write(p.slug, page(article(p.slug, p.source, { posts, sizes, covers: art }), { title: p.title, description: p.description, path: `/blog/${p.slug}/`, image: coverImage(p, art, sizes), kind: 'article' }));
 console.log(`The blog is built: ${posts.length} posts.`);

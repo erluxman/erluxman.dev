@@ -1,9 +1,11 @@
 // The writing desk in the browser: fields and markdown on one side, the finished page on the other.
 import { frontMatter, slugify } from '../engine/rubber-md.js';
-import { article } from '../pages.js';
+import { article, cover, needsShare } from '../pages.js';
+import { DRAWINGS, isDrawing } from '../art/drawings.js';
+import { chooseCover, sharePicture } from './studio.js';
 
-const $ = (id) => document.getElementById(id), text = $('text'), FIELDS = ['title', 'date', 'description', 'cover', 'series'], OWN = 'own-picture';
-let shelf, slug = '', meta = {}, seen = 'new', saved = '', typedSlug = false, lastCover = '';
+const $ = (id) => document.getElementById(id), text = $('text'), FIELDS = ['title', 'date', 'description', 'series'];
+let shelf, slug = '', meta = {}, seen = 'new', saved = '', typedSlug = false, top = {};
 
 async function ask(method, act, query = {}, body) {
   const answer = await fetch(`/api/${act}?${new URLSearchParams(query)}`, { method, headers: { 'x-desk': 'yes' }, body }).catch(() => { throw new Error('The editor isn’t running any more. Start it again with pnpm write.'); });
@@ -15,11 +17,15 @@ const say = (message, bad) => { $('say').textContent = message; $('say').classLi
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
 
 /* ---------- a post as a file ---------- */
-const value = (v) => { const one = v.replace(/\s+/g, ' ').trim(); return /^(["']).*\1$/.test(one) ? (one[0] === '"' ? `'${one}'` : `"${one}"`) : one; };
-function source() {
-  const all = { ...meta };
-  for (const name of FIELDS) { const v = value($(name).value); if (v) all[name] = v; else delete all[name]; }
-  return `---\n${Object.entries(all).map(([k, v]) => `${k}: ${FIELDS.includes(k) ? v : value(v)}`).join('\n')}\n---\n\n${text.value.replace(/^\n+/, '').trimEnd()}\n`;
+const quoted = (v) => (/^(["']).*\1$/.test(v) ? (v[0] === '"' ? `'${v}'` : `"${v}"`) : v), value = (v) => quoted(v.replace(/\s+/g, ' ').trim());
+const isTop = (key) => /^cover(-|$)/.test(key), topOf = (m) => Object.fromEntries(Object.entries(m).filter(([key]) => isTop(key)));
+function source() { // the picture's own lines stand together, where "cover" stood
+  const all = {}, fields = Object.fromEntries(FIELDS.map((name) => [name, value($(name).value)]));
+  for (const key of new Set([...Object.keys(meta), ...FIELDS, 'cover'])) {
+    if (key === 'cover') for (const [k, v] of Object.entries(top)) all[k] = quoted(v);
+    else if (!isTop(key)) { const v = key in fields ? fields[key] : value(meta[key]); if (v || !(key in fields)) all[key] = v; }
+  }
+  return `---\n${Object.entries(all).map(([k, v]) => `${k}: ${v}`).join('\n')}\n---\n\n${text.value.replace(/^\n+/, '').trimEnd()}\n`;
 }
 const changed = () => source() !== saved;
 
@@ -58,9 +64,11 @@ document.querySelector('.sizes').addEventListener('click', (event) => {
 
 /* ---------- opening and saving ---------- */
 const option = (v, label) => Object.assign(document.createElement('option'), { value: v, textContent: label });
-function coverChoices(now = '') {
-  $('cover').replaceChildren(option('', 'A rubber tile with a word'), ...Object.keys(shelf.covers).map((name) => option(name, `Drawing: ${name.replaceAll('-', ' ')}`)), ...(now && !shelf.covers[now] ? [option(now, now.split('/').pop())] : []), option(OWN, 'My own picture…'));
-  $('cover').value = now; lastCover = now;
+function showCover() {
+  const now = { slug, title: $('title').value, ...top };
+  $('cover-thumb').innerHTML = shelf ? cover(now, shelf.covers) : ''; $('cover-thumb').querySelector('.art')?.removeAttribute('role');
+  $('cover-name').textContent = isDrawing(top.cover) ? DRAWINGS[top.cover].name : top.cover ? top.cover.split('/').pop() : 'A word from the title';
+  $('cover-edit').hidden = !isDrawing(top.cover);
 }
 async function refresh() {
   shelf = { ...shelf, ...await ask('GET', 'shelf') };
@@ -69,8 +77,8 @@ async function refresh() {
 }
 const leave = () => !changed() || confirm('This post has changes you haven’t saved. Leave them behind?');
 function fill(from, body) {
-  meta = from; for (const name of FIELDS) if (name !== 'cover') $(name).value = meta[name] || '';
-  coverChoices(meta.cover); text.value = body.replace(/^\n+/, ''); text.scrollTop = 0; text.setSelectionRange(0, 0);
+  meta = from; top = topOf(from); for (const name of FIELDS) $(name).value = meta[name] || '';
+  showCover(); text.value = body.replace(/^\n+/, ''); text.scrollTop = 0; text.setSelectionRange(0, 0);
   $('slug').value = slug; $('slug').readOnly = seen !== 'new'; typedSlug = false; view.contentDocument?.querySelector('main')?.replaceChildren();
   saved = source(); redraw();
 }
@@ -81,14 +89,15 @@ async function open(name) {
 }
 function blank() { slug = ''; seen = 'new'; fill({ title: '', date: today(), draft: 'true' }, ''); history.replaceState(null, '', location.pathname); $('pick').value = ''; say('A new draft. Only you can see it until you publish.'); $('title').focus(); }
 
-let saving;
+let saving, shared = '';
 const save = () => (saving ??= keep().finally(() => { saving = null; }));
 async function keep() {
   const name = slug || $('slug').value;
   if (!$('title').value.trim()) { $('title').focus(); throw new Error('Give the post a title first.'); }
   if (seen !== 'new' && !changed()) return;
-  const now = source(), { version, trouble } = await ask('PUT', 'post', { slug: name, seen }, now);
+  const now = source(), { version, trouble } = await ask('PUT', 'post', { slug: name, seen }, now), picture = JSON.stringify(top);
   slug = name; seen = version; saved = now; $('slug').value = slug; $('slug').readOnly = true; history.replaceState(null, '', `#${slug}`);
+  if (needsShare(top, shelf.covers) && shared !== name + picture) { const shot = await sharePicture(top).catch(() => null); if (shot) { await ask('PUT', 'share', { slug: name }, shot); shared = name + picture; } }
   await refresh(); redraw(); say(trouble.length ? `Saved. ${trouble.join(' ')}` : 'Saved on this computer.');
 }
 const guard = (job) => async (...args) => { try { await job(...args); } catch (error) { say(error.message, true); } };
@@ -99,6 +108,7 @@ $('form').addEventListener('submit', (event) => event.preventDefault());
 $('form').addEventListener('input', (event) => {
   if (event.target === $('slug')) { typedSlug = true; $('slug').value = $('slug').value.toLowerCase().replace(/[^a-z0-9-]+/g, '-'); }
   if (event.target === $('title') && seen === 'new' && !typedSlug) $('slug').value = slugify($('title').value.normalize('NFKD').replace(/[^\x20-\x7e]/g, '')).slice(0, 80).replace(/-$/, '');
+  if (event.target === $('title') && !top.cover) showCover();
   redraw();
 });
 addEventListener('beforeunload', (event) => { if (changed()) event.preventDefault(); });
@@ -133,19 +143,21 @@ async function lighter(file) {
   const small = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.86));
   return small?.type === 'image/webp' && small.size < file.size ? small : file;
 }
-async function bring(list, cover) {
+async function bring(list, onTop) {
   for (const file of list) {
     if (!file.type.startsWith('image/')) { say(`${file.name} is not a picture.`, true); continue; }
     say('Adding the picture…');
     const data = await lighter(file), ext = { 'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/avif': 'avif' }[data.type], stem = slugify(file.name.replace(/\.\w+$/, '').normalize('NFKD').replace(/[^\x20-\x7e]/g, '')).slice(0, 60) || 'picture';
     if (!ext) { say('Use a WebP, PNG, JPG, GIF or AVIF picture.', true); continue; }
     const { name, sizes } = await ask('PUT', 'picture', { name: `${stem}.${ext}` }, data); shelf.sizes = sizes;
-    if (cover) coverChoices(name); else block(`![What the picture shows](../media/${name})`, 'What the picture shows');
-    say(cover ? 'The picture is on top of the post.' : 'The picture is in. Say what it shows, for people who can’t see it.');
+    if (onTop) setTop({ cover: name }); else block(`![What the picture shows](../media/${name})`, 'What the picture shows');
+    say(onTop ? 'The picture is on top of the post.' : 'The picture is in. Say what it shows, for people who can’t see it.');
   }
   redraw();
 }
-$('cover').addEventListener('change', () => { if ($('cover').value === OWN) { $('cover').value = lastCover; forCover = true; $('file').click(); } else lastCover = $('cover').value; redraw(); });
+const setTop = (now) => { top = now; showCover(); redraw(); };
+const choose = (edit) => guard(async () => { const now = await chooseCover({ shelf, title: $('title').value, top, edit }); if (now === 'own') { forCover = true; $('file').click(); } else if (now) setTop(now); });
+$('cover').onclick = choose(false); $('cover-edit').onclick = choose(true);
 $('file').onchange = guard(async () => { const list = [...$('file').files]; $('file').value = ''; await bring(forCover ? list.slice(0, 1) : list, forCover); });
 text.addEventListener('paste', guard(async (event) => { const list = [...event.clipboardData.files]; if (list.length) { event.preventDefault(); await bring(list); } }));
 for (const type of ['dragenter', 'dragover']) text.addEventListener(type, (event) => { if (event.dataTransfer.types.includes('Files')) { event.preventDefault(); text.classList.add('drop'); } });

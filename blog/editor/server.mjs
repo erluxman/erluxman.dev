@@ -7,7 +7,7 @@ import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { frontMatter } from '../engine/rubber-md.js';
-import { article, front, page, SITE } from '../pages.js';
+import { article, front, page, shareName, SITE } from '../pages.js';
 import { check, covers, here, library, PICTURE, pictures, postFile, SLUG } from '../library.mjs';
 
 const root = join(here, '..'), desk = dirname(fileURLToPath(import.meta.url)), run = promisify(execFile);
@@ -88,6 +88,12 @@ const api = {
     let free = stem + ext;
     for (let n = 2; existsSync(join(here, 'media', free)); n++) { if (readFileSync(join(here, 'media', free)).equals(data)) break; free = `${stem}-${n}${ext}`; }
     save(join(here, 'media', free), data); return { name: free, sizes: pictures() };
+  },
+  async 'PUT share'(req, { slug }) { // the picture of a drawing that other sites show beside a link
+    if (!SLUG.test(slug)) throw new Stop('The address may hold only small letters, numbers and hyphens.');
+    const data = await body(req);
+    if (!looksLike(data).includes('webp')) throw new Stop('That is not a WebP picture.');
+    save(join(here, 'media', shareName(slug)), data); return {};
   },
   'GET plan': (_, { slug }) => plan(slug),
   'POST publish': (_, { slug, waiting }) => publish(slug, Number(waiting)),

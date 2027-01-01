@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write | erluxman.dev</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/editor/editor.css">
+<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/editor/editor.css">
 </head>
 <body>
 <header class="bar">
@@ -23,7 +23,7 @@
 <label class="full">One line under the title<input id="description"></label>
 <label>Address<span class="slug"><span>/blog/</span><input id="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false"></span></label>
 <label>Date<input id="date" type="date" required></label>
-<label>Picture on top<select id="cover"></select></label>
+<div class="field"><span id="cover-label">Picture on top</span><span class="top-pic"><button id="cover" type="button" aria-labelledby="cover-label cover-name"><span id="cover-thumb" class="mini" aria-hidden="true"></span><span id="cover-name"></span></button><button id="cover-edit" type="button" class="R cyan">Edit drawing</button></span></div>
 <label>Series<input id="series" list="all-series" placeholder="None"><datalist id="all-series"></datalist></label>
 </div>
 <div class="blocks" id="blocks" role="toolbar" aria-label="Add to the post"></div>
@@ -34,6 +34,12 @@
 <section class="look" aria-label="How it will look"><div class="sizes" role="group" aria-label="Preview width"><button type="button" aria-pressed="true" data-w="">Computer</button><button type="button" aria-pressed="false" data-w="390">Phone</button></div><iframe id="look" title="How the post will look"></iframe></section>
 </div>
 <dialog id="ask" class="R white" aria-labelledby="ask-title"><h2 id="ask-title"></h2><div id="ask-body"></div><div class="acts"><button id="ask-no" type="button" class="R white btn">Not yet</button><button id="ask-yes" type="button" class="R orange btn">Publish now</button></div></dialog>
+<dialog id="studio" class="R white studio" aria-labelledby="studio-title">
+<header><h2 id="studio-title"></h2><button id="studio-close" type="button" class="R dark round" aria-label="Close without changes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>
+<div id="studio-pick" class="shelf"></div>
+<div id="studio-edit" class="bench"><div class="stage"><div id="studio-art" class="art live"></div></div><form id="studio-form" autocomplete="off"></form></div>
+<footer id="studio-acts"><button id="studio-all" type="button" class="R white btn">All pictures</button><button id="studio-reset" type="button" class="R white btn">Start over</button><button id="studio-use" type="button" class="R orange btn">Use it</button></footer>
+</dialog>
 <script type="module" src="/blog/editor/editor.js"></script>
 </body>
 </html>

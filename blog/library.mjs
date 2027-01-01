@@ -3,7 +3,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { frontMatter, render } from './engine/rubber-md.js';
-import { validDate } from './pages.js';
+import { needsShare, shareName, validDate } from './pages.js';
+import { isDrawing } from './art/drawings.js';
 
 export const here = dirname(fileURLToPath(import.meta.url));
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -51,7 +52,7 @@ export function check(slug, source) {
   if (!SLUG.test(slug)) trouble.push('The address may hold only small letters, numbers and hyphens.');
   if (!meta.title) trouble.push('The post has no title.');
   if (!validDate(meta.date)) trouble.push('The date is missing, or is not written like 2027-01-02.');
-  if (meta.cover && !/[./]/.test(meta.cover) && !Object.hasOwn(covers(), meta.cover)) trouble.push(`There is no cover drawing named "${meta.cover}".`);
+  if (meta.cover && !/[./]/.test(meta.cover) && !isDrawing(meta.cover)) trouble.push(`There is no drawing named "${meta.cover}".`);
   const sources = [...html.matchAll(/<(?:img|source)\b[^>]*?\bsrc(?:set)?="([^"]+)"/g)].map((m) => m[1]);
   if (meta.cover && /[./]/.test(meta.cover) && !/^https?:/.test(meta.cover)) sources.push(`/blog/media/${meta.cover.split('/').pop()}`);
   for (const src of sources) {
@@ -60,6 +61,7 @@ export function check(slug, source) {
     if (name && PICTURE.test(name) && existsSync(join(here, 'media', name))) used.add(name);
     else trouble.push(`Picture not found: ${src}`);
   }
+  if (needsShare(meta, covers()) && existsSync(join(here, 'media', shareName(slug)))) used.add(shareName(slug));
   return { trouble, pictures: [...used] };
 }
 

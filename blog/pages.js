@@ -1,5 +1,6 @@
 // The pages around the posts: the front page, a post, and the frame they share. Plain functions that return HTML, used by the build and by the editor.
 import { render, icon, escape, COLORS } from './engine/rubber-md.js';
+import { art, changed, isDrawing } from './art/drawings.js';
 
 export const SITE = {
   address: 'https://erluxman.dev',
@@ -16,14 +17,17 @@ const meta = (p) => [date(p.date), `${p.minutes} min read`].filter(Boolean).join
 const words = (t = '') => escape(t).replace(/`([^`]+)`/g, '$1');
 const url = (slug) => `/blog/${slug}/`;
 
-// A post's picture: a drawing named in covers.json, a picture file, or, without a "cover" line, a rubber tile with a word of the title
+// A post's picture: a drawing from art/drawings.js, a picture file, or, without a "cover" line, a rubber tile with a word of the title.
+// Seven drawings also have a finished picture in covers.json. A post shows that one until it changes a value.
 export function cover(p, covers) {
-  const c = Object.hasOwn(covers, p.cover ?? '') ? covers[p.cover] : null;
+  const c = finished(p, covers);
   if (c) return `<div class="art" role="img" aria-label="${escape(c.alt)}"><img src="${escape(c.src)}" alt="" width="1200" height="900" decoding="async">${c.words}</div>`;
+  if (isDrawing(p.cover)) return art(p);
   if (p.cover && /[./]/.test(p.cover)) return `<div class="R dark photo"><img src="${escape(picture(p.cover))}" alt="" decoding="async"></div>`;
   const title = p.title || 'Untitled', word = title.split(/\s+/).find((w) => w.length > 3) || title;
   return `<div class="R ${COLORS[[...title].reduce((n, ch) => n + ch.charCodeAt(0), 0) % COLORS.length]} tile" aria-hidden="true"><span class="R white">${escape(word.replace(/[^\p{L}\p{N}+#]/gu, ''))}</span></div>`;
 }
+const finished = (p, covers) => (Object.hasOwn(covers, p.cover ?? '') && !changed(p) ? covers[p.cover] : null);
 const picture = (src) => (/^(https?:|\/)/.test(src) ? src : `/blog/media/${src.split('/').pop()}`);
 
 const card = (p, covers) => `<article class="post">${cover(p, covers)}<p class="meta">${meta(p)}</p><h3><a href="${url(p.slug)}">${words(p.title)}</a></h3>${p.description ? `<p class="dek">${words(p.description)}</p>` : ''}</article>`;
@@ -74,7 +78,7 @@ export function page(body, { title, description = '', path, image, kind = 'websi
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/motion.css">
+<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the post</a>
@@ -86,4 +90,7 @@ export function page(body, { title, description = '', path, image, kind = 'websi
 </html>
 `;
 }
-export const coverImage = (p, covers) => (Object.hasOwn(covers, p.cover ?? '') ? covers[p.cover].src : p.cover && /[./]/.test(p.cover) ? picture(p.cover) : null);
+// The picture that other sites show beside a link. The editor saves one for a drawing when the post is saved.
+export const shareName = (slug) => `${slug}-share.webp`;
+export const needsShare = (p, covers) => isDrawing(p.cover) && !finished(p, covers);
+export const coverImage = (p, covers, sizes) => finished(p, covers)?.src ?? (needsShare(p, covers) ? (sizes[`/blog/media/${shareName(p.slug)}`] ? `/blog/media/${shareName(p.slug)}` : null) : p.cover && /[./]/.test(p.cover) ? picture(p.cover) : null);

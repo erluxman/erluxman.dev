@@ -87,7 +87,7 @@ const WORDS = new Set('abstract and as assert async await break case catch class
 const TOKENS = /(\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*|(?<=^|\s)#(?![\w-]*[({])[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|(\b[A-Z]\w*\b)|(\b[a-z]+\b)|(\b\d+(?:\.\d+)?\b)/g;
 const PLAIN = new Set(['', 'text', 'txt', 'output', 'console', 'sh', 'bash', 'shell', 'zsh', 'plain']);
 
-function paint(code) {
+export function paint(code) {
   let out = '', end = 0;
   for (const m of code.matchAll(TOKENS)) {
     const kind = m[1] ? 'cm' : m[2] ? 'st' : m[3] ? 'ty' : m[4] ? (WORDS.has(m[4]) ? 'kw' : '') : 'nu';
