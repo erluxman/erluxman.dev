@@ -41,7 +41,7 @@ export function frontMatter(source) {
 }
 
 /* ---------- words: bold, italic, code, links ---------- */
-const safeUrl = (url) => (/^(https?:|mailto:|tel:|#|\.{0,2}\/|[\w.-]+(\/|$))/i.test(url) && !/^(javascript|data|vbscript):/i.test(url) ? url : '#');
+export const safeUrl = (url) => (/^(https?:|mailto:|tel:|#|\.{0,2}\/|[\w.-]+(\/|$))/i.test(url) && !/^(javascript|data|vbscript):/i.test(url) ? url : '#');
 
 function inline(text, ctx) {
   const kept = [];
@@ -64,6 +64,9 @@ function inline(text, ctx) {
   return t;
 }
 
+/* A rubber card with exactly one link in it turns into one big button for that link */
+const press = (html) => ((html.match(/<a /g) || []).length === 1 && !/<button|<pre/.test(html) ? html.replace('class="R ', 'class="R press ').replace('<a ', '<a class="over" ').replace(/(<\/\w+>)$/, `${icon('arrow-up-right').replace('"i"', '"i out"')}$1`) : html);
+
 /* ---------- pictures, in a rubber frame ---------- */
 const at = (src, ctx) => {
   if (/^(https?:|data:image\/|\/)/i.test(src)) return src;
@@ -72,14 +75,16 @@ const at = (src, ctx) => {
   return out.join('/');
 };
 const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g;
+const LINKED = /\[(!\[[^\]]*\]\([^)\s{}]+(?:\s+"[^"]*")?\))\]\(([^)\s{}]+)\)/g; // a picture that is a link: [![what it shows](picture.webp)](https://...)
 
-function picture([, alt, src, caption], ctx) {
+function picture([, alt, src, caption], ctx, to) {
   const url = at(src, ctx), size = ctx.sizes[url];
   const tall = size && size.h > size.w * 1.25;
   const attrs = size ? ` width="${size.w}" height="${size.h}"` : '';
   const still = size && size.still ? `<source srcset="${escape(size.still)}" media="(prefers-reduced-motion:reduce)">` : '';
   const width = size && !tall ? ` style="max-width:${size.w + 28}px"` : '';
-  return `<figure class="R ${tall ? 'white tall' : 'dark'} frame"${width}><picture>${still}<img src="${escape(url)}" alt="${escape(alt)}"${attrs} loading="lazy" decoding="async"></picture>${caption ? `<figcaption>${inline(caption, ctx)}</figcaption>` : ''}</figure>`;
+  const shot = `<picture>${still}<img src="${escape(url)}" alt="${escape(alt)}"${attrs} loading="lazy" decoding="async"></picture>`;
+  return `<figure class="R ${to ? 'press ' : ''}${tall ? 'white tall' : 'dark'} frame"${width}>${to ? `<a class="over" href="${escape(ctx.link(safeUrl(to)))}">${shot}</a>` : shot}${caption ? `<figcaption>${inline(caption, ctx)}</figcaption>` : ''}</figure>`;
 }
 
 /* ---------- code, on dark rubber ---------- */
@@ -138,13 +143,13 @@ function list(lines, start, ctx) {
   const inner = (it) => (it.length === 1 ? inline(it[0], ctx) : it.some((l, k) => k && !l.trim()) || !it.every((l, k) => !k || !/^\s*([-*+] |\d+[.)] |```|!\[|>|#{1,6} )/.test(l)) ? blocks(it, ctx) : blocks(it, ctx).replace(/^<p>([\s\S]*)<\/p>$/, '$1'));
   let html;
   if (ordered && from === 1 && short && items.length >= 3 && items.length <= 6 && !goesOn(lines, i, items.length + 1)) {
-    html = `<ol class="steps">${items.map((it, n) => `<li class="R ${turn(n + 1)} step"><b aria-hidden="true">${n + 1}</b><span>${inline(it[0], ctx)}</span></li>`).join('')}</ol>`; // a short run of steps becomes cards
+    html = `<ol class="steps">${items.map((it, n) => press(`<li class="R ${turn(n + 1)} step"><b aria-hidden="true">${n + 1}</b><span>${inline(it[0], ctx)}</span></li>`)).join('')}</ol>`; // a short run of steps becomes cards
   } else if (ordered) {
     html = `<ol class="numbers"${from > 1 ? ` start="${from}"` : ''}>${items.map((it, n) => `<li><span class="R orange bead" aria-hidden="true">${from + n}</span><div>${inner(it)}</div></li>`).join('')}</ol>`;
   } else if (items.every((it) => /^\[[ xX]\] /.test(it[0]))) {
     html = `<ul class="tasks">${items.map((it) => { const done = it[0][1] !== ' '; return `<li><span class="R ${done ? 'mint' : 'white'} bead">${done ? icon('check') : ''}<span class="sr">${done ? 'Done:' : 'To do:'}</span></span><div>${inner([it[0].slice(4), ...it.slice(1)])}</div></li>`; }).join('')}</ul>`;
   } else if (items.length > 1 && plain && items.every((it) => /^\*\*[^*]+\*\*\s*\S/.test(it[0]))) {
-    html = `<ul class="cards">${items.map((it, n) => `<li class="R white card"><span class="R ${turn(n + 1)} bead">${icon('check')}</span><div>${inline(it[0], ctx)}</div></li>`).join('')}</ul>`; // points that open in bold become cards
+    html = `<ul class="cards">${items.map((it, n) => press(`<li class="R white card"><span class="R ${turn(n + 1)} bead">${icon('check')}</span><div>${inline(it[0], ctx)}</div></li>`)).join('')}</ul>`; // points that open in bold become cards
   } else html = `<ul>${items.map((it) => `<li>${inner(it)}</li>`).join('')}</ul>`;
   return [html, i];
 }
@@ -169,7 +174,7 @@ function table(rows, ctx) {
     return `<div class="pair">${body.flatMap((r) => r.map((_, c) => [r, c])).map(([r, c]) => `<div>${head[c] ? `<p class="cap">${inline(head[c], ctx)}</p>` : ''}${picture([...r[c].matchAll(IMAGE)][0], ctx)}</div>`).join('')}</div>`;
   }
   if (head.length === 2 && all.reduce((s, c) => s + c.length, 0) / Math.max(all.length, 1) > 60) { // two columns of sentences: two cards
-    return `<div class="pair">${head.map((h, c) => `<div class="R ${turn(c + 1)} half"><h3>${inline(h, ctx)}</h3><ul>${body.map((r) => `<li>${inline(r[c] || '', ctx)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+    return `<div class="pair">${head.map((h, c) => press(`<div class="R ${turn(c + 1)} half"><h3>${inline(h, ctx)}</h3><ul>${body.map((r) => `<li>${inline(r[c] || '', ctx)}</li>`).join('')}</ul></div>`)).join('')}</div>`;
   }
   return `<div class="R white table"><div tabindex="0"><table><thead><tr>${head.map((h) => `<th>${inline(h, ctx)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${head.map((_, c) => `<td>${inline(r[c] || '', ctx)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
 }
@@ -179,13 +184,13 @@ function quote(lines, ctx) {
   const alert = lines[0].match(/^\[!(\w+)\]\s*$/);
   if (alert && ALERTS[alert[1].toUpperCase()]) {
     const [color, sign] = ALERTS[alert[1].toUpperCase()];
-    return `<div class="R ${color} note">${icon(sign)}<div>${blocks(lines.slice(1), ctx)}</div></div>`;
+    return press(`<div class="R ${color} note">${icon(sign)}<div>${blocks(lines.slice(1), ctx)}</div></div>`);
   }
   const last = lines.findLastIndex((l) => l.trim()), by = lines[last].match(/^(?:—|–|--)\s*(?!-)(.+)$/);
   if (by && last > 0) return { by: inline(by[1], ctx), html: blocks(lines.slice(0, last), ctx) };
-  return `<blockquote class="R orange pull">${blocks(lines, ctx)}</blockquote>`;
+  return press(`<blockquote class="R orange pull">${blocks(lines, ctx)}</blockquote>`);
 }
-const said = (run) => `<div class="${run.length > 1 ? 'says' : 'says one'}">${run.map((q, n) => `<figure class="R ${run.length > 1 ? turn(n + 1) : 'white'} say"><blockquote>${q.html}</blockquote><figcaption>${q.by}</figcaption></figure>`).join('')}</div>`;
+const said = (run) => `<div class="${run.length > 1 ? 'says' : 'says one'}">${run.map((q, n) => press(`<figure class="R ${run.length > 1 ? turn(n + 1) : 'white'} say"><blockquote>${q.html}</blockquote><figcaption>${q.by}</figcaption></figure>`)).join('')}</div>`;
 
 /* ---------- blocks ---------- */
 const LINK_ONLY = /^(?:\[[^\]]+\]\(https?:[^)\s]+\)[\s,|]*)+$/;
@@ -236,6 +241,11 @@ function blocks(lines, ctx, top = false) {
       const rows = [];
       while (i < lines.length && lines[i].trim() && lines[i].includes('|')) rows.push(lines[i++]);
       put(table(rows, ctx)); continue;
+    }
+    const linked = [...s.matchAll(LINKED)];
+    if (linked.length && !s.replace(LINKED, '').trim()) {
+      const all = linked.map((m) => picture([...m[1].matchAll(IMAGE)][0], ctx, m[2]));
+      put(all.length > 1 ? `<div class="pair">${all.join('')}</div>` : all[0]); i++; continue;
     }
     const pics = [...s.matchAll(IMAGE)];
     if (pics.length && !s.replace(IMAGE, '').trim()) { // a line of pictures: one alone, two or more side by side

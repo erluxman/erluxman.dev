@@ -19,10 +19,10 @@ const url = (slug) => `/blog/${slug}/`;
 
 // A post's picture: a drawing from art/drawings.js, a picture file, or, without a "cover" line, a rubber tile with a word of the title.
 // Seven drawings also have a finished picture in covers.json. A post shows that one until it changes a value.
-export function cover(p, covers) {
+export function cover(p, covers, live) {
   const c = finished(p, covers);
   if (c) return `<div class="art" role="img" aria-label="${escape(c.alt)}"><img src="${escape(c.src)}" alt="" width="1200" height="900" decoding="async">${c.words}</div>`;
-  if (isDrawing(p.cover)) return art(p);
+  if (isDrawing(p.cover)) return art(p, live);
   if (p.cover && /[./]/.test(p.cover)) return `<div class="R dark photo"><img src="${escape(picture(p.cover))}" alt="" decoding="async"></div>`;
   const title = p.title || 'Untitled', word = title.split(/\s+/).find((w) => w.length > 3) || title;
   return `<div class="R ${COLORS[[...title].reduce((n, ch) => n + ch.charCodeAt(0), 0) % COLORS.length]} tile" aria-hidden="true"><span class="R white">${escape(word.replace(/[^\p{L}\p{N}+#]/gu, ''))}</span></div>`;
@@ -56,7 +56,7 @@ export function article(slug, source, { posts, sizes, covers }) {
   const next = [...single.slice(from), ...single].filter((q, i, all) => q.slug !== slug && all.indexOf(q) === i).slice(0, 2);
   return `<article class="wrap read"><p class="back"><a href="/blog/">${icon('arrow-left')}All posts</a></p>
 <div class="ah"><p class="meta">${meta(p)}</p><h1>${words(p.title || 'Untitled')}</h1>${p.description ? `<p class="lead">${words(p.description)}</p>` : ''}</div>
-${tips.length > 1 && !p.cover ? '' : `<div class="hero-art">${cover(p, covers)}</div>`}
+${tips.length > 1 && !p.cover ? '' : `<div class="hero-art">${cover(p, covers, true)}</div>`}
 <div class="rubber">${html}</div>
 ${mates.length > 1 ? `<nav class="pager" aria-label="More in this series">${go(n > 0 ? mates[n - 1] : null, true)}${go(n >= 0 ? mates[n + 1] : null)}</nav>` : ''}
 <aside class="R dark author"><span class="R white me-big"><img src="/blog/assets/me.webp" alt="" width="360" height="360"></span><div><p class="nm">${SITE.name}</p><p>${SITE.about}</p></div><a class="R white btn" href="${SITE.hire}">Hire on Upwork${icon('arrow-up-right')}</a></aside></article>

@@ -1,6 +1,6 @@
 // The kit the drawings are made of: rubber tiles, pressed-in lines, icons and words, placed on a field of 1200 by 900.
 // Tiles are HTML with the same rubber shadows as the rest of the blog. Lines, icons and words are SVG. Everything scales with the width of the picture.
-import { escape } from '../engine/rubber-md.js';
+import { escape, safeUrl } from '../engine/rubber-md.js';
 import { ICONS } from './icons.js';
 
 export const W = 1200, H = 900, INK = '#0b090a', PAPER = '#fff3e4';
@@ -33,11 +33,27 @@ export function fit(text, size, max, lines = 1, weight = 600) {
   }
 }
 
+/* what someone types as a link: a web address with or without https, a mail address, or one of the posts */
+export function address(typed = '') {
+  const t = typed.trim(), post = t.match(/^(?:\.\/)?([\w-]+)\.md$/), url = !t ? '#' : post ? `/blog/${post[1]}/` : /^[^\s/:@]+@[^\s/:@]+\.\w+$/.test(t) ? `mailto:${t}` : /^[\w-]+(\.[\w-]+)+([/?#:]|$)/.test(t) ? `https://${t}` : safeUrl(t);
+  return url === '#' ? null : url;
+}
 export class Draw {
-  parts = []; lines = [];
+  parts = []; lines = []; first = null;
+  constructor(live = false) { this.live = live; } // only a live drawing has buttons that can be pressed
+  /* what "fill" draws turns into one button when "url" is set. Its arrow sits on the corner of the first box, or at [x, y] */
+  link(url, label, fill, at) {
+    const to = this.live && address(url);
+    if (!to) { fill(); return this; }
+    const before = this.flush().parts; this.parts = []; this.first = null; fill(); this.flush();
+    const [x, y, w, h] = this.first ?? [at[0], at[1], 0, 0], z = Math.max(46, Math.min(78, Math.min(w, h) * 0.3)), [cx, cy] = at ?? [x + w - z * 0.2, y + z * 0.2];
+    this.dot(cx, cy, z / 2, 'dark', 6).raise(cx - z * 0.31, cy - z * 0.3, z * 0.62, 'arrow-up-right', 2.8).flush();
+    this.parts = [...before, `<a class="tap" href="${escape(to)}" aria-label="${escape(label)}" style="transform-origin:${n1((x + w / 2) / 12)}% ${n1((y + h / 2) / 9)}%">${this.parts.join('')}</a>`]; return this;
+  }
   add(svg) { this.lines.push(svg); return this; }
   flush() { if (this.lines.length) this.parts.push(`<svg class="w" viewBox="0 0 ${W} ${H}" aria-hidden="true">${this.lines.join('')}</svg>`); this.lines = []; return this; }
   box(x, y, w, h, color, r, k, inner = '') { // r: one corner size, or four
+    this.first ??= [x, y, w, h];
     const small = Math.min(w, h), round = [].concat(r ?? small * 0.19).map((v) => `calc(${n1(v)}*var(--u))`).join(' ');
     this.flush().parts.push(`<div class="R ${color}" style="left:${n1(x / 12)}%;top:${n1(y / 9)}%;width:${n1(w / 12)}%;height:${n1(h / 9)}%;border-radius:${round};--k:calc(${n1(k ?? Math.max(6, Math.min(18, small * 0.055)))}*var(--u))">${inner}</div>`);
     return this;

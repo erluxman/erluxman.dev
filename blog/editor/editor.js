@@ -73,6 +73,7 @@ function showCover() {
 async function refresh() {
   shelf = { ...shelf, ...await ask('GET', 'shelf') };
   $('pick').replaceChildren(option('', slug ? 'Open a post' : 'New post'), ...shelf.posts.map((p) => option(p.slug, `${p.draft ? 'Draft: ' : ''}${p.title}`))); $('pick').value = slug;
+  $('all-posts').replaceChildren(...shelf.posts.map((p) => Object.assign(option(`/blog/${p.slug}/`, p.title), { label: p.title })));
   $('all-series').replaceChildren(...[...new Set(shelf.posts.map((p) => p.series).filter(Boolean))].map((s) => option(s, s)));
 }
 const leave = () => !changed() || confirm('This post has changes you haven’t saved. Leave them behind?');
@@ -117,6 +118,7 @@ addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
   if (key === 's') { event.preventDefault(); $('save').click(); }
   if (event.target === text && (key === 'b' || key === 'i')) { event.preventDefault(); around(key === 'b' ? '**' : '*'); }
+  if (event.target === text && key === 'k') { event.preventDefault(); hyperlink(); }
 });
 
 /* ---------- writing helpers; execCommand keeps Undo working ---------- */
@@ -126,6 +128,10 @@ function block(words, select) { // after the paragraph the cursor is in, with th
   const next = text.value.indexOf('\n\n', text.selectionEnd), at = next < 0 || !text.selectionEnd ? (text.selectionEnd && text.value.length) : next + 2, before = text.value.slice(0, at), gap = !before.trim() ? '' : before.endsWith('\n\n') ? '' : before.endsWith('\n') ? '\n' : '\n\n';
   put(`${gap}${words}\n\n`, at, at); const start = at + gap.length + words.indexOf(select); text.setSelectionRange(start, start + select.length);
 }
+function hyperlink() { // around the words that are selected, in any card, step, quote or sentence
+  const { selectionStart: a, selectionEnd: b } = text, picked = text.value.slice(a, b), words = picked.trim() || 'words', lead = picked.match(/^\s*/)[0], url = 'https://';
+  put(`${lead}[${words}](${url})`, a, a + lead.length + (picked.trim() ? picked.trim().length : picked.length - lead.length)); const start = a + lead.length + (picked.trim() ? words.length + 3 : 1); text.setSelectionRange(start, start + (picked.trim() ? url.length : words.length));
+}
 const BLOCKS = [
   ['Heading', 'white', '## Heading', 'Heading'], ['Steps', 'blue', '1. First step\n2. Second step\n3. Third step', 'First step'], ['Cards', 'white', '- **First point:** why it matters\n- **Second point:** why it matters', 'First point'],
   ['Big quote', 'orange', '> The line people should remember.', 'The line people should remember.'], ['Someone said', 'yellow', '> What they said.\n> — Their name', 'What they said.'], ['Tip', 'mint', '> [!TIP]\n> A tip.', 'A tip.'], ['Warning', 'yellow', '> [!WARNING]\n> What can go wrong.', 'What can go wrong.'],
@@ -134,6 +140,7 @@ const BLOCKS = [
 for (const [name, color, words, select] of BLOCKS) { const b = Object.assign(document.createElement('button'), { type: 'button', className: `R ${color}`, textContent: name }); b.onclick = () => block(words, select); $('blocks').append(b); }
 const picture = Object.assign(document.createElement('button'), { type: 'button', className: 'R purple', textContent: 'Picture' });
 let forCover = false; picture.onclick = () => { forCover = false; $('file').click(); }; $('blocks').append(picture);
+const linker = Object.assign(document.createElement('button'), { type: 'button', className: 'R white', textContent: 'Link', title: 'Select words first. A card, step or quote with one link presses like a button.' }); linker.onclick = hyperlink; $('blocks').append(linker);
 
 /* ---------- pictures: big ones are made smaller before they are kept ---------- */
 async function lighter(file) {

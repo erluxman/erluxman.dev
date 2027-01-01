@@ -7,7 +7,7 @@
 .buddy-on input,.buddy-on textarea{cursor:text}
 .buddy{position:fixed;left:0;top:0;z-index:50;pointer-events:none;translate:var(--x,0) var(--y,0);opacity:0;transition:opacity .2s;font:600 14px/1 Poppins,"Segoe UI",sans-serif;color:#0b090a} .buddy.here{opacity:1}
 .buddy .body{position:absolute;left:22px;top:24px;width:42px;height:40px;transform:rotate(var(--turn,0deg)) scale(var(--sx,1),var(--sy,1))} .buddy.flip-x .body{left:-64px} .buddy.flip-y .body{top:-52px}
-.buddy .face{--k:4px;position:absolute;inset:0;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:4px}
+.buddy .face{--k:4px;position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:4px}
 .buddy .eye{width:13px;height:15px;border-radius:50%;background:#fff8ef;display:block;position:relative;translate:calc(var(--lx,0)*3px) calc(var(--ly,0)*4px);animation:blink 4.6s infinite} .buddy .eye b{position:absolute;left:3.5px;top:4.500px;width:6px;height:6px;border-radius:50%;background:#0b090a;translate:calc(var(--lx,0)*3px) calc(var(--ly,0)*4px)}
 @keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .1}}
 .buddy .tip{position:absolute;left:11px;width:20px;height:20px;border-radius:6px;background:#c8430f;rotate:45deg;scale:.3;transition:scale .16s,translate .16s} .buddy .tip.up{top:4px} .buddy .tip.down{bottom:4px} .buddy.goes-up .tip.up{scale:1;translate:0 -12px} .buddy.goes-down .tip.down{scale:1;translate:0 12px}

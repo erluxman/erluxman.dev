@@ -9,7 +9,7 @@ const spoken = (name) => name.replaceAll('-', ' ');
 let answer, now, v, kind;
 
 const done = (result) => { box.close(); answer?.(result); answer = null; };
-const draw = () => { $('studio-art').innerHTML = drawing(kind, v); $('studio-art').setAttribute('aria-label', describe(kind, v)); };
+const draw = () => { $('studio-art').innerHTML = drawing(kind, v, true); $('studio-art').setAttribute('aria-label', describe(kind, v)); };
 let soon; const redraw = () => { cancelAnimationFrame(soon); soon = requestAnimationFrame(draw); };
 
 /* ---------- pick ---------- */
@@ -36,6 +36,7 @@ function control(f, from, id) {
   const line = (input) => { input.id = name; return make('div', { className: 'line' }, make('label', { htmlFor: name, textContent: f.label }), input); };
   const group = (...inside) => { const el = make('div', { className: 'line' }, make('span', { id: name, textContent: f.label }), ...inside); el.setAttribute('role', 'group'); el.setAttribute('aria-labelledby', name); return el; };
   if (f.type === 'text') return line(make('input', { value: from[f.key], maxLength: f.max, oninput: (e) => put(e.target.value.replace(/[;|]/g, ',')) }));
+  if (f.type === 'link') { const el = line(make('input', { value: from[f.key], inputMode: 'url', spellcheck: false, placeholder: 'https://', oninput: (e) => put(e.target.value) })); el.classList.add('to'); el.lastChild.setAttribute('list', 'all-posts'); return el; }
   if (f.type === 'code') return line(make('textarea', { value: from[f.key], rows: 6, maxLength: 700, spellcheck: false, className: 'codes', oninput: (e) => put(e.target.value.replace(/\t/g, '  ')) }));
   if (f.type === 'number') return line(make('input', { type: 'number', value: from[f.key], min: f.min, max: f.max, step: 'any', oninput: (e) => { const n = e.target.valueAsNumber; if (Number.isFinite(n)) put(Math.min(f.max, Math.max(f.min, n))); }, onchange: (e) => { e.target.value = from[f.key]; } }));
   if (f.type === 'choice') return line(make('select', { onchange: (e) => put(e.target.value) }, ...f.options.map((o) => make('option', { value: o, textContent: o[0].toUpperCase() + o.slice(1), selected: from[f.key] === o }))));
@@ -69,6 +70,7 @@ function list(f, from, id) {
 
 /* ---------- the dialog ---------- */
 function show(view, title) { $('studio-title').textContent = title; $('studio-pick').hidden = view !== 'pick'; $('studio-edit').hidden = $('studio-acts').hidden = view !== 'edit'; if (!box.open) box.showModal(); }
+$('studio-art').addEventListener('click', (e) => e.preventDefault()); // its buttons only show how they press
 $('studio-form').addEventListener('submit', (e) => e.preventDefault());
 box.addEventListener('cancel', (e) => { e.preventDefault(); done(null); });
 $('studio-close').onclick = () => done(null);

@@ -45,6 +45,10 @@ cover-bars: Before; 80; coral | After; 30; mint
 
 The drawings are `ai`, `notifier`, `habits`, `unbrick`, `journey`, `kotlin`, `awesome-flutter-tips`, `big-number`, `bars`, `versus`, `code`, `steps`, `checklist`, `phone`, `ring`, `chat` and `keys`. In a list, `;` stands between the values of one thing and `|` between things, so the editor leaves both out of your words.
 
+### Links in a drawing
+
+Every part has a **Link** box. Type a web address, or pick one of your posts, and that part lifts under the mouse, sinks when pressed and opens the link. A small arrow shows that it can be pressed. Leave the box empty and the part stays a picture.
+
 **Save** also keeps `media/<address>-share.webp`, a picture of your drawing for the card that other sites show beside a link. Publish sends it with the post.
 
 ## What the markdown turns into
@@ -62,6 +66,8 @@ The drawings are `ai`, `notifier`, `habits`, `unbrick`, `journey`, `kotlin`, `aw
 | a line with only links | buttons |
 | `## Tip 8 : Name`, `## Day 8 Name` or `## 8. Name` | a numbered key, with a row of keys at the top of the post |
 | a table | a rubber table, or two cards if it has two columns of sentences |
+
+Links work in all of them. Select words and press **Link** in the editor (or Ctrl or Cmd with K), or write `[words](https://...)`. A step, card, quote, note or picture with exactly one link becomes one big button for it. With two or more links, each works on its own. A picture becomes a button as `[![what it shows](../media/picture.webp)](https://...)`.
 
 Everything else in normal markdown works as you expect. HTML in a post is shown as text, not run.
 
