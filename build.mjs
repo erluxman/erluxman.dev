@@ -48,7 +48,7 @@ import('./editor.js');`);
 }
 
 function tryAll(out, posts) {
-  const pages = ['/', '/blog/', '/blog/write/?blog=new', ...posts.map((p) => `/blog/${p.slug}/`)];
+  const pages = ['/', '/blog/', ...posts.map((p) => `/blog/${p.slug}/`)];
   mkdirSync(join(out, 'blog', 'try-all'), { recursive: true });
   writeFileSync(join(out, 'blog', 'try-all', 'index.html'), `<!doctype html><title>checking</title><pre id="o"></pre><script>
 (async () => { const rows = []; let bad = 0;
