@@ -220,3 +220,7 @@ test('search engines get a list of every page, and the list is right', () => {
   assert.ok(list.length > 20 && list.includes('/work/')); for (const path of list) assert.ok(existsSync(join(site, path, 'index.html')), path);
   assert.match(readFileSync(join(site, 'robots.txt'), 'utf8'), /^User-agent: \*\nAllow: \/\n/);
 });
+test('the height of the rubber is set in one place, and every color follows it', () => {
+  const css = ['engine/rubber-md.css', 'art/art.css'].map((f) => readFileSync(join(here, f), 'utf8')).join('');
+  assert.match(css, /\.R\{--k:9px;--e:calc\(var\(--k\)\*var\(--lift\)\)/); assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300);
+});
