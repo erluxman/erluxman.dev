@@ -13,8 +13,8 @@ function arrive(el, order) {
   el.classList.remove('wait');
   const box = el.getBoundingClientRect(), wide = innerWidth, middle = box.left + box.width / 2 - wide / 2;
   // side by side cards come from their own side, a card across the page comes from the left and the right in turn
-  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = Math.min(150, wide * 0.16);
-  el.animate([{ opacity: 0, translate: `${side * far}px 70px`, rotate: `${side * 5}deg`, scale: '.92' }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 950, delay: order * 80, easing: spring, fill: 'backwards' });
+  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = Math.min(37.5, wide * 0.04);
+  el.animate([{ opacity: 0, translate: `${side * far}px 17.5px`, rotate: `${side * 1.25}deg`, scale: '.98' }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 950, delay: order * 80, easing: spring, fill: 'backwards' });
   el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: 700, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
   el.querySelectorAll('[data-count]').forEach(count);
 }
@@ -78,7 +78,7 @@ export async function takeOff(scene, plane) {
       { transform: 'translate(-31%,46%) rotate(-38deg) scale(.4)', opacity: 0 }, { opacity: 1, offset: 0.08 },
       { transform: 'translate(-13%,15%) rotate(-16deg) scale(.8)', offset: 0.55 }, { transform: 'translate(2%,-3%) rotate(3deg) scale(1.03)', offset: 0.86 }, { transform: 'none' },
     ], { duration: 2200, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'backwards' }).finished.then(() => {
-      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '6px -12px', rotate: '1.6deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
+      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '1.5px -3px', rotate: '.4deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
     }, () => {});
   };
   new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) { flew = false; hover?.pause(); } else hover?.play(); fly(); }, { threshold: [0, 0.35] }).observe(scene);
