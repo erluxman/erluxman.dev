@@ -7,6 +7,10 @@ buddy({ hire: 'https://www.upwork.com/freelancers/erluxman' });
 const plane = document.querySelector('.plane');
 if (plane) takeOff(plane.parentElement, plane);
 
+// the phone menu closes once you pick something or press beside it
+const menu = document.querySelector('.menu');
+addEventListener('click', (event) => { if (menu?.open && !event.target.closest('.menu summary')) menu.open = false; });
+
 // my time beside the contact, while I'm likely to be awake
 const box = document.getElementById('ktmbox'), HERE = 'Asia/Kathmandu';
 function tick() {
