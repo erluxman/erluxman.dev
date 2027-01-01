@@ -215,3 +215,8 @@ test('the email address and the phone number stand on the page only as codes', (
   const html = readFileSync(join(here, '..', 'dist', 'index.html'), 'utf8');
   assert.ok(html.includes('href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;')); assert.ok(!/mailto:|tel:|\w@\w+\.\w/.test(html));
 });
+test('search engines get a list of every page, and the list is right', () => {
+  const site = join(here, '..', 'dist'), list = [...readFileSync(join(site, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/erluxman\.dev([^<]+)</g)].map(([, path]) => path);
+  assert.ok(list.length > 20 && list.includes('/work/')); for (const path of list) assert.ok(existsSync(join(site, path, 'index.html')), path);
+  assert.match(readFileSync(join(site, 'robots.txt'), 'utf8'), /^User-agent: \*\nAllow: \/\n/);
+});
