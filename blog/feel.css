@@ -10,5 +10,6 @@
   --arrive-turn:1.25deg;/* how much it turns (5deg) */
   --arrive-size:.98;    /* the size it starts at (.92) */
   --arrive-time:.95s;   /* how long it takes (.95s) */
+  --follow:.07;         /* how fast the robot beside the content follows the mouse up and down; 1 is at once */
   --tilt:11deg;         /* how far a drawing leans toward the mouse (11deg) */
 }

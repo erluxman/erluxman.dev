@@ -109,63 +109,67 @@ export function buddy({ hire }) {
   lifts.children[0].onclick = () => go(0); lifts.children[1].onclick = () => go(bottom());
 
   const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
-  pet.innerHTML = `<div class="body"><i class="tip up"></i><i class="tip down"></i><div class="R orange face"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>
-<div class="says"><span class="R white" data-k="a"><b>A</b>${svg(UP)}Top</span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}Bottom</span><span class="R dark" data-k="d"><b>D</b>Hire me</span></div>`;
+  pet.innerHTML = `<div class="buddy-body"><i class="buddy-tip up"></i><i class="buddy-tip down"></i><div class="R orange buddy-head"><i class="buddy-eye"><b></b></i><i class="buddy-eye"><b></b></i></div></div>
+<div class="buddy-keys"><span class="R white" data-k="a"><b>A</b>${svg(UP)}<em>Top</em></span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}<em>Bottom</em></span><span class="R dark" data-k="d"><b>D</b>${svg(MAIL)}<em>Hire me</em></span></div>`;
   document.body.append(pet, lifts);
   const keys = Object.fromEntries([...pet.querySelectorAll('[data-k]')].map((el) => [el.dataset.k, el]));
 
-  let off = wasOff(), seen = false, x = 0, y = 0, toX = 0, toY = 0, vx = 0, vy = 0, lookX = 0, lookY = 0, pull = 0, frame = 0, last = scrollY, quiet;
+  // it lives in the empty margin right of the content, and only its height follows the mouse
+  const follow = Math.min(1, feel('follow') || 0.1);
+  let off = wasOff(), room = 0, x = 0, y = innerHeight * 0.45, toY = y, vy = 0, mouseX = 0, mouseY = y, moved = false, lookX = -0.6, lookY = 0, pull = 0, frame = 0, last = scrollY;
   const wake = () => { frame ||= requestAnimationFrame(step); };
-  const talk = () => { pet.classList.add('talk'); clearTimeout(quiet); quiet = setTimeout(() => pet.classList.remove('talk'), 2200); };
-  const show = () => { const on = !off && mouse.matches; root.classList.toggle('buddy-on', on); pet.classList.toggle('here', on && seen); };
+  const show = () => { const on = !off && mouse.matches; root.classList.toggle('buddy-on', on); pet.classList.toggle('here', on && room >= 62); };
   const ends = () => { keys.a.classList.toggle('there', scrollY < 8); keys.s.classList.toggle('there', scrollY > bottom() - 8); lifts.classList.toggle('here', scrollY > innerHeight * 0.8); };
+  const inside = (at) => { const half = pet.offsetHeight / 2 + 16; return Math.max(half, Math.min(innerHeight - half, at)); };
+  function measure() {
+    const wrap = document.querySelector('.wrap'), box = wrap?.getBoundingClientRect();
+    room = box ? root.clientWidth - box.right + parseFloat(getComputedStyle(wrap).paddingRight) : 0;
+    pet.classList.toggle('slim', room < 150); // a narrow margin: the robot and the letters, without the words
+    x = root.clientWidth - room / 2; toY = inside(toY); pet.style.setProperty('--x', `${x.toFixed(1)}px`);
+    show(); ends(); wake();
+  }
 
   function step() {
     frame = 0;
-    const k = calm.matches ? 1 : 0.16, drag = calm.matches ? 0 : 0.68;
-    vx = calm.matches ? toX - x : (vx + (toX - x) * k) * drag; vy = calm.matches ? toY - y : (vy + (toY - y) * k) * drag;
-    x += vx; y += vy; pull *= 0.86;
-    const speed = Math.min(1, Math.hypot(vx, vy) / 40), lean = calm.matches ? 0 : pull;
-    // it looks where the mouse goes, and up or down while the page scrolls
-    const aimX = Math.max(-1, Math.min(1, vx / 9)) * (1 - Math.abs(pull)), aimY = pull || Math.max(-1, Math.min(1, vy / 9));
-    lookX += (aimX - lookX) * 0.3; lookY += (aimY - lookY) * 0.3;
+    const still = calm.matches, before = y, clamp = (n, most) => Math.max(-most, Math.min(most, n));
+    y += (toY - y) * (still ? 1 : follow); vy = still ? 0 : y - before; pull *= 0.86;
+    // it looks at the mouse, and up or down while the page scrolls
+    const aimX = moved ? clamp((mouseX - x) / 260, 1) * (1 - Math.abs(pull)) : -0.6, aimY = pull || clamp((mouseY - y) / 160, 1), lean = still ? 0 : pull;
+    lookX += (aimX - lookX) * 0.2; lookY += (aimY - lookY) * 0.2;
     const s = pet.style;
-    s.setProperty('--x', `${x.toFixed(1)}px`); s.setProperty('--y', `${y.toFixed(1)}px`);
-    s.setProperty('--lx', lookX.toFixed(3)); s.setProperty('--ly', lookY.toFixed(3));
-    s.setProperty('--sx', (1 - Math.abs(lean) * 0.16 - speed * 0.04).toFixed(3)); s.setProperty('--sy', (1 + Math.abs(lean) * 0.24 + speed * 0.04).toFixed(3));
-    s.setProperty('--turn', `${calm.matches ? 0 : Math.max(-14, Math.min(14, vx * 0.7)).toFixed(1)}deg`);
+    s.setProperty('--y', `${y.toFixed(1)}px`); s.setProperty('--lx', lookX.toFixed(3)); s.setProperty('--ly', lookY.toFixed(3));
+    s.setProperty('--sx', (1 - Math.abs(lean) * 0.16).toFixed(3)); s.setProperty('--sy', (1 + Math.abs(lean) * 0.24).toFixed(3)); s.setProperty('--turn', `${clamp(vy * 0.6, 8).toFixed(1)}deg`);
     pet.classList.toggle('goes-up', pull < -0.12); pet.classList.toggle('goes-down', pull > 0.12);
-    if (Math.abs(vx) + Math.abs(vy) + Math.abs(toX - x) + Math.abs(toY - y) > 0.2 || Math.abs(pull) > 0.02 || Math.abs(lookX) + Math.abs(lookY) > 0.04) wake();
+    if (Math.abs(toY - y) > 0.3 || Math.abs(pull) > 0.02 || Math.abs(aimX - lookX) + Math.abs(aimY - lookY) > 0.02) wake();
   }
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || off) return;
-    toX = event.clientX; toY = event.clientY;
-    if (!seen) { seen = true; x = toX; y = toY; show(); }
-    pet.classList.add('here');
-    pet.classList.toggle('flip-x', toX > innerWidth - 190); pet.classList.toggle('flip-y', toY > innerHeight - 170);
-    // on something to press or type in, its hints step aside
-    pet.classList.toggle('hush', !!event.target.closest?.('a, button, input, textarea, select, summary'));
-    talk(); wake();
+    mouseX = event.clientX; mouseY = event.clientY; moved = true;
+    // in its own margin it stands still, so its keys can be pressed and it never runs after the pointer
+    if (mouseX < root.clientWidth - room) toY = inside(mouseY);
+    wake();
   }, { passive: true });
-  root.addEventListener('mouseleave', () => pet.classList.remove('here'));
   addEventListener('scroll', () => {
     const by = scrollY - last; last = scrollY; ends();
-    if (off || !seen) return;
-    pull = Math.max(-1, Math.min(1, pull + by / 90)); talk(); wake();
+    if (off) return;
+    pull = Math.max(-1, Math.min(1, pull + by / 90)); wake();
   }, { passive: true });
-  addEventListener('resize', ends);
+  addEventListener('resize', measure);
   mouse.addEventListener('change', show);
 
-  addEventListener('keydown', (event) => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing || typing(event.target)) return;
-    const key = event.key.toLowerCase();
-    if (key === 'escape') { off = !off; remember(off); show(); return; }
-    if (off || !keys[key]) return;
-    keys[key].classList.add('down'); setTimeout(() => keys[key].classList.remove('down'), 260); talk();
+  const press = (key) => {
+    keys[key].classList.add('down'); setTimeout(() => keys[key].classList.remove('down'), 260);
     if (key === 'a') { pull = -1; go(0); }
     if (key === 's') { pull = 1; go(bottom()); }
     if (key === 'd') { pet.classList.add('glad'); setTimeout(() => pet.classList.remove('glad'), 700); open(); }
     wake();
+  };
+  for (const key in keys) keys[key].addEventListener('click', () => press(key));
+  addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing || typing(event.target)) return;
+    const key = event.key.toLowerCase();
+    if (key === 'escape') { off = !off; remember(off); show(); return; }
+    if (!off && keys[key]) press(key);
   });
-  show(); ends();
+  measure(); document.fonts?.ready.then(measure);
 }

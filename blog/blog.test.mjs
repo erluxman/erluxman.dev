@@ -225,9 +225,16 @@ test('height and motion are set in one file, and every page reads it', () => {
   assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300); // no color keeps a height of its own
   const all = css + read('blog.css') + read('editor/editor.css') + read('motion.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8');
   for (const [, shadow] of all.matchAll(/box-shadow:([^;}]+)/g)) assert.ok(/var\(--(e|lift)\)/.test(shadow) || /^0 0 0 |^none/.test(shadow), shadow); // only plain outlines have a size of their own
-  const names = [...feel.matchAll(/--([a-z-]+):/g)].map((m) => m[1]); assert.equal(names.length, 9); for (const name of names) assert.ok(css.includes(`var(--${name}`) || motion.includes(`feel('${name}')`) || motion.includes(`var(--${name})`), name);
+  const names = [...feel.matchAll(/--([a-z-]+):/g)].map((m) => m[1]); assert.equal(names.length, 10); for (const name of names) assert.ok(css.includes(`var(--${name}`) || motion.includes(`feel('${name}')`) || motion.includes(`var(--${name})`), name);
   const site = join(here, '..', 'dist'), set = /--lift:([\d.]+)/, value = feel.match(set)[1];
   for (const page of ['index.html', 'work/index.html', 'blog/index.html', 'blog/week-10-100-days-of-flutter/index.html']) assert.equal(readFileSync(join(site, page), 'utf8').match(set)?.[1], value, page);
   for (const page of ['blog/write/index.html', 'blog/editor/look/index.html']) assert.match(readFileSync(join(site, page), 'utf8'), /\/blog\/feel\.css/); assert.ok(existsSync(join(site, 'blog', 'feel.css')));
   assert.ok(!/--(lift|breath|arrive)[a-z-]*:/.test(css + motion + read('blog.css') + read('editor/editor.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8')));
+});
+test('the robot is the same on every page, and no page restyles it', () => {
+  const read = (f) => readFileSync(join(here, f), 'utf8'), js = read('motion.js'), css = read('motion.css'), site = join(here, '..', 'dist');
+  const names = [...new Set([...js.slice(js.indexOf("pet.innerHTML")).split('document.body.append')[0].matchAll(/class="([^"$]+)"/g)].flatMap((m) => m[1].split(' ')))].filter((n) => !['R', 'orange', 'white', 'dark', 'up', 'down', 'i'].includes(n));
+  assert.ok(names.length >= 5); for (const name of names) assert.ok(name.startsWith('buddy-'), name); // a name of its own, so a page's card can't change it
+  for (const f of ['../home/home.css', 'blog.css', 'engine/rubber-md.css', 'art/art.css']) assert.doesNotMatch(read(f), /\.buddy/, f);
+  const robot = css.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').filter((l) => l.startsWith('.buddy')); for (const page of ['index.html', 'work/index.html', 'blog/index.html', 'blog/change-notifier/index.html']) { const html = readFileSync(join(site, page), 'utf8'); for (const line of robot) assert.ok(html.includes(line), page); }
 });

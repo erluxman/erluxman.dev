@@ -1,4 +1,4 @@
-// What moves on the home page: cards that slide in, the plane, the buddy by the mouse, and the clock at the end.
+// What moves on the home page: cards that slide in, the plane, the robot in the margin, and the clock at the end.
 import { slideIn, tilt, takeOff, buddy } from '/blog/motion.js';
 
 slideIn();
