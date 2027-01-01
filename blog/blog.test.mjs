@@ -220,7 +220,12 @@ test('search engines get a list of every page, and the list is right', () => {
   assert.ok(list.length > 20 && list.includes('/work/')); for (const path of list) assert.ok(existsSync(join(site, path, 'index.html')), path);
   assert.match(readFileSync(join(site, 'robots.txt'), 'utf8'), /^User-agent: \*\nAllow: \/\n/);
 });
-test('the height of the rubber is set in one place, and every color follows it', () => {
-  const css = ['engine/rubber-md.css', 'art/art.css'].map((f) => readFileSync(join(here, f), 'utf8')).join('');
-  assert.match(css, /\.R\{--k:9px;--e:calc\(var\(--k\)\*var\(--lift\)\)/); assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300);
+test('height and motion are set in one file, and every page reads it', () => {
+  const read = (f) => readFileSync(join(here, f), 'utf8'), feel = read('feel.css'), css = read('engine/rubber-md.css') + read('art/art.css'), motion = read('motion.js') + read('motion.css');
+  assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300); // no color keeps a height of its own
+  const names = [...feel.matchAll(/--([a-z-]+):/g)].map((m) => m[1]); assert.equal(names.length, 9); for (const name of names) assert.ok(css.includes(`var(--${name}`) || motion.includes(`feel('${name}')`) || motion.includes(`var(--${name})`), name);
+  const site = join(here, '..', 'dist'), set = /--lift:([\d.]+)/, value = feel.match(set)[1];
+  for (const page of ['index.html', 'work/index.html', 'blog/index.html', 'blog/week-10-100-days-of-flutter/index.html']) assert.equal(readFileSync(join(site, page), 'utf8').match(set)?.[1], value, page);
+  for (const page of ['blog/write/index.html', 'blog/editor/look/index.html']) assert.match(readFileSync(join(site, page), 'utf8'), /\/blog\/feel\.css/); assert.ok(existsSync(join(site, 'blog', 'feel.css')));
+  assert.ok(!/--(lift|breath|arrive)[a-z-]*:/.test(css + motion + read('blog.css') + read('editor/editor.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8')));
 });

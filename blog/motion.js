@@ -1,6 +1,9 @@
 // What moves on the page: cards that slide into place as you scroll, drawings that float and tilt, and the rubber buddy that follows the mouse.
 // Buddy's keys: A goes to the top, S to the bottom, D opens the hiring page, Esc sends it away or calls it back.
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+// how far and how long things move stands in feel.css; times come out in milliseconds
+const style = getComputedStyle(document.documentElement);
+const feel = (name) => { const value = style.getPropertyValue(`--${name}`).trim(); return (parseFloat(value) || 0) * (/\ds$/.test(value) ? 1000 : 1); };
 
 /* ---------- cards slide into place ---------- */
 // a spring that overshoots once and settles, as a CSS easing
@@ -13,9 +16,9 @@ function arrive(el, order) {
   el.classList.remove('wait');
   const box = el.getBoundingClientRect(), wide = innerWidth, middle = box.left + box.width / 2 - wide / 2;
   // side by side cards come from their own side, a card across the page comes from the left and the right in turn
-  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = Math.min(37.5, wide * 0.04);
-  el.animate([{ opacity: 0, translate: `${side * far}px 17.5px`, rotate: `${side * 1.25}deg`, scale: '.98' }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 950, delay: order * 80, easing: spring, fill: 'backwards' });
-  el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: 700, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
+  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = feel('arrive-side') * Math.min(1, wide / 940), time = feel('arrive-time');
+  el.animate([{ opacity: 0, translate: `${side * far}px ${feel('arrive-up')}px`, rotate: `${side * feel('arrive-turn')}deg`, scale: feel('arrive-size') }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: time, delay: order * 80, easing: spring, fill: 'backwards' });
+  el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: time * 0.74, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
   el.querySelectorAll('[data-count]').forEach(count);
 }
 /* numbers run up to their value: <b data-count>11,600+</b> */
@@ -52,6 +55,7 @@ export function slideIn(root = document) {
 const TILTS = '.art, .tile, .photo, .step, .say, .rev, .key';
 export function tilt() {
   if (calm.matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const most = feel('tilt');
   let held;
   const drop = () => { held?.style.removeProperty('transform'); held = null; };
   addEventListener('pointermove', (event) => {
@@ -59,7 +63,7 @@ export function tilt() {
     if (el !== held) { drop(); held = el; el?.classList.add('tilts'); }
     if (!el) return;
     const box = el.getBoundingClientRect(), x = (event.clientX - box.left) / box.width - 0.5, y = (event.clientY - box.top) / box.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 11).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg)`;
+    el.style.transform = `perspective(900px) rotateX(${(-y * most).toFixed(2)}deg) rotateY(${(x * most).toFixed(2)}deg)`;
   }, { passive: true });
   addEventListener('pointerdown', drop, { passive: true });
   document.documentElement.addEventListener('mouseleave', drop);
@@ -78,7 +82,8 @@ export async function takeOff(scene, plane) {
       { transform: 'translate(-31%,46%) rotate(-38deg) scale(.4)', opacity: 0 }, { opacity: 1, offset: 0.08 },
       { transform: 'translate(-13%,15%) rotate(-16deg) scale(.8)', offset: 0.55 }, { transform: 'translate(2%,-3%) rotate(3deg) scale(1.03)', offset: 0.86 }, { transform: 'none' },
     ], { duration: 2200, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'backwards' }).finished.then(() => {
-      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '1.5px -3px', rotate: '.4deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
+      const breath = feel('breath');
+      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${breath * 0.67}px ${breath * -1.33}px`, rotate: `${breath * 0.18}deg` }], { duration: feel('breath-time') * 0.76, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
     }, () => {});
   };
   new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) { flew = false; hover?.pause(); } else hover?.play(); fly(); }, { threshold: [0, 0.35] }).observe(scene);

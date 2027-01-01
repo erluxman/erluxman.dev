@@ -85,7 +85,7 @@ export function page(body, { title, description = '', path, image = SITE.share, 
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css"><link rel="modulepreload" href="/blog/motion.js">${head}
+<link rel="stylesheet" href="/blog/feel.css"><link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/blog/art/art.css"><link rel="stylesheet" href="/blog/motion.css"><link rel="modulepreload" href="/blog/motion.js">${head}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the post</a>

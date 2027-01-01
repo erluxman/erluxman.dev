@@ -95,7 +95,7 @@ const frame = (body, { title, text, path, image = '' }) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@erluxman">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/blog/assets/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/blog/assets/poppins-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>${image}
-<link rel="stylesheet" href="/home/home.css"><link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/motion.css">
+<link rel="stylesheet" href="/home/home.css"><link rel="stylesheet" href="/blog/feel.css"><link rel="stylesheet" href="/blog/engine/rubber-md.css"><link rel="stylesheet" href="/blog/motion.css">
 <link rel="modulepreload" href="/blog/motion.js"><noscript><style>.plane{opacity:1!important}</style></noscript>
 </head>
 <body>
