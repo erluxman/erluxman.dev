@@ -223,6 +223,8 @@ test('search engines get a list of every page, and the list is right', () => {
 test('height and motion are set in one file, and every page reads it', () => {
   const read = (f) => readFileSync(join(here, f), 'utf8'), feel = read('feel.css'), css = read('engine/rubber-md.css') + read('art/art.css'), motion = read('motion.js') + read('motion.css');
   assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300); // no color keeps a height of its own
+  const all = css + read('blog.css') + read('editor/editor.css') + read('motion.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8');
+  for (const [, shadow] of all.matchAll(/box-shadow:([^;}]+)/g)) assert.ok(/var\(--(e|lift)\)/.test(shadow) || /^0 0 0 |^none/.test(shadow), shadow); // only plain outlines have a size of their own
   const names = [...feel.matchAll(/--([a-z-]+):/g)].map((m) => m[1]); assert.equal(names.length, 9); for (const name of names) assert.ok(css.includes(`var(--${name}`) || motion.includes(`feel('${name}')`) || motion.includes(`var(--${name})`), name);
   const site = join(here, '..', 'dist'), set = /--lift:([\d.]+)/, value = feel.match(set)[1];
   for (const page of ['index.html', 'work/index.html', 'blog/index.html', 'blog/week-10-100-days-of-flutter/index.html']) assert.equal(readFileSync(join(site, page), 'utf8').match(set)?.[1], value, page);
