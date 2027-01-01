@@ -110,7 +110,7 @@ export function buddy({ hire }) {
 
   const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
   pet.innerHTML = `<div class="buddy-body"><i class="buddy-tip up"></i><i class="buddy-tip down"></i><div class="R orange buddy-head"><i class="buddy-eye"><b></b></i><i class="buddy-eye"><b></b></i></div></div>
-<div class="buddy-keys"><span class="R white" data-k="a"><b>A</b>${svg(UP)}<em>Top</em></span><span class="R white" data-k="s"><b>S</b>${svg(DOWN)}<em>Bottom</em></span><span class="R dark" data-k="d"><b>D</b>${svg(OUT)}<em>Hire me</em></span></div>`;
+<div class="buddy-keys"><span class="R white" data-k="a" title="To the top"><b>A</b>${svg(UP)}<em>Top</em></span><span class="R white" data-k="s" title="To the bottom"><b>S</b>${svg(DOWN)}<em>Bottom</em></span><span class="R dark" data-k="d" title="Hire me on Upwork"><b>D</b>${svg(OUT)}<em>Hire me</em></span></div>`;
   document.body.append(pet, lifts);
   const keys = Object.fromEntries([...pet.querySelectorAll('[data-k]')].map((el) => [el.dataset.k, el]));
 
@@ -118,13 +118,13 @@ export function buddy({ hire }) {
   const follow = Math.min(1, feel('follow') || 0.1);
   let off = wasOff(), room = 0, x = 0, y = innerHeight * 0.45, toY = y, vy = 0, mouseX = 0, mouseY = y, moved = false, lookX = -0.6, lookY = 0, pull = 0, frame = 0, last = scrollY;
   const wake = () => { frame ||= requestAnimationFrame(step); };
-  const show = () => { const on = !off && mouse.matches; root.classList.toggle('buddy-on', on); pet.classList.toggle('here', on && room >= 62); };
+  const show = () => { const on = !off && mouse.matches; root.classList.toggle('buddy-on', on); pet.classList.toggle('here', on && room >= 78); };
   const ends = () => { keys.a.classList.toggle('there', scrollY < 8); keys.s.classList.toggle('there', scrollY > bottom() - 8); lifts.classList.toggle('here', scrollY > innerHeight * 0.8); };
   const inside = (at) => { const half = pet.offsetHeight / 2 + 16; return Math.max(half, Math.min(innerHeight - half, at)); };
   function measure() {
     const wrap = document.querySelector('.wrap'), box = wrap?.getBoundingClientRect();
     room = box ? root.clientWidth - box.right + parseFloat(getComputedStyle(wrap).paddingRight) : 0;
-    pet.classList.toggle('slim', room < 150); // a narrow margin: the robot and the letters, without the words
+    pet.classList.toggle('slim', room < 150); // a narrow margin: the keys go without their words
     x = root.clientWidth - room / 2; toY = inside(toY); pet.style.setProperty('--x', `${x.toFixed(1)}px`);
     show(); ends(); wake();
   }

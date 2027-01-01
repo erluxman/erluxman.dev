@@ -98,7 +98,7 @@ Everything else in normal markdown works as you expect. HTML in a post is shown 
 - `covers.json` names the finished pictures of the first seven drawings. They show until a value is changed.
 - `pages.js` and `blog.css` draw the front page and what stands around a post.
 - `feel.css` holds how high the rubber stands and how much things move, one line each, for the home page, the projects, the blog and the form.
-- `motion.js` and `motion.css` make the cards slide in and hold the robot. It stands in the empty margin right of the content and follows the height of the mouse, never the pointer itself. Where that margin is narrow it drops the words on its keys, and under 62 pixels it stays away. Its keys are A for the top, S for the bottom, D for hiring, and Esc to send it away.
+- `motion.js` and `motion.css` make the cards slide in and hold the robot. It stands in the empty margin right of the content and follows the height of the mouse, never the pointer itself. Where that margin is narrow it drops the words on its keys, and under 78 pixels it stays away. Its keys are A for the top, S for the bottom, D for hiring, and Esc to send it away.
 - `check.js` says what a post needs before it can go out.
 - `build.mjs` writes the blog and the form to `dist/blog`. `pnpm build` runs it, and stops if a post has no title or date, or a picture is missing.
 - `editor/` is the form. `desk-github.js` sends from the live site, and `desk-local.js` with `server.mjs` does it on your computer. Those two and `pretend-github.js`, which the tests use, never go to the site.
