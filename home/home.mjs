@@ -47,11 +47,11 @@ const MORE = [
 
 /* years, where, and what. The hours stand on the Upwork profile. */
 const HISTORY = [
-  ['Now', 'yellowQ', 'I lead the mobile work on its app for field crews.'],
+  ['Now', 'yellowQ', 'I lead the mobile work on its app.'],
   ['2020 to 2022', 'Flutter app, through Upwork', '1,193 hours with one client.'],
   ['2020 to 2021', 'Flutter app, through Upwork', '1,089 hours, with a team I put together.'],
-  ['2018 to 2020', 'Android developer, full time, through Upwork', '1,206 hours with one client.'],
-  ['From 2015', 'Gurkha Technology', 'Mobile development, Toyanath Patro among the apps.'],
+  ['2018 to 2020', 'Full-time Android work, through Upwork', '1,206 hours with one client.'],
+  ['From 2015', 'Gurkha Technology', 'Mobile apps, among them Toyanath Patro.'],
 ];
 
 /* Word for word from Upwork. by: the client's name, and photo: a square picture in img/, once they have said yes to both. */
@@ -80,7 +80,7 @@ const review = (r) => `<figure class="R white rev"><blockquote>“${e(r.words)}�
 const ALL = [...CLIENTS, ...OWN, ...AI, TIPS, ...MORE];
 
 const contact = `<div class="wrap"><section id="contact" class="R dark end"><div><h2>Need a mobile engineer?</h2><p><b>For your app:</b> I build it, or take over one that’s already out and keep it updated.</p><p><b>For your team:</b> I’m open to senior and lead roles, remote.</p><p>Write me a few lines about what you have and what you need.</p>${EMAIL ? `<p class="reach"><a class="R orange btn mail" href="${MAIL}">${line('mail')}${codes(EMAIL)}</a></p>` : ''}<p class="ways">${PHONE ? `<a class="R white btn" href="${CALL}">Call ${codes(PHONE.replace('+977', '+977 '))}</a>` : ''}<a class="R white btn" href="${UPWORK}">Hire on Upwork${icon('arrow-up-right')}</a></p></div>
-<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>In Kathmandu, Nepal. Your morning in Europe is my working day, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
+<div class="R white face"><img src="/blog/assets/me.webp" alt="" width="360" height="360" loading="lazy"><div><p class="by">${SITE.name}</p><p>In Kathmandu, Nepal. My working day covers the morning in Europe, and I’m used to working with US teams.</p><p id="ktmbox" hidden>It’s <b id="ktm"></b> here now.</p></div></div></section></div>`;
 
 const NAV = `<a href="/#main">Work</a><a href="/#reviews">Reviews</a><a href="/#ai">AI and code</a><a href="/work/">All projects</a><a href="/blog/">Blog</a>`;
 const frame = (body, { title, text, path, image = '' }) => `<!doctype html>
