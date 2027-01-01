@@ -9,7 +9,7 @@ h1,h2,h3,p{margin:0} h1,h2,h3{font-weight:600;line-height:1.1;text-wrap:balance}
 .wrap{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
 .star{--k:13px;border-radius:44px;padding:48px 52px;margin:48px 0 0} .star blockquote{margin:0} .star .hl{font-size:38px;line-height:1.18;font-weight:600;letter-spacing:-.01em;text-wrap:balance} .star .more{font-size:19px;margin:20px 0 30px;max-width:44em}
 .revs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px} .rev{margin:0;border-radius:34px;padding:32px 34px;display:grid;grid-template-rows:1fr auto;gap:24px} .rev blockquote{margin:0;font-size:19px;line-height:1.5}
-.who{display:flex;gap:18px;align-items:center} .headshot{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover} .who .by{font-weight:600} .who .job{font-size:16px;line-height:1.45;color:var(--soft)} .R.purple .job,
+.who{display:flex;gap:18px;align-items:center} .headshot{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover} .who .by{font-weight:600} .who .job{font-size:16px;line-height:1.45;color:var(--soft)} .R.purple .job{color:#33172f}
 .stars{display:flex;align-items:center;gap:3px;margin-top:4px;font-size:16px} .stars .i{width:18px;height:18px} .stars b{font-weight:600;margin-left:6px} .stars b:first-child{margin-left:0} .all{margin-top:28px}
 .skip{position:absolute;left:-999px} .skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:9}
 :focus-visible{outline:3px solid #0650b4;outline-offset:5px;border-radius:12px}

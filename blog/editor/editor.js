@@ -193,7 +193,7 @@ $('send').onclick = press('send', async () => {
 });
 async function send() {
   busy('Sending it to GitHub…');
-  const done = await desk.propose(slug), said = line('p', done.finish ? 'The post is on GitHub. One press there opens the pull request: ' : done.again ? 'The open pull request has your new version: ' : 'Your pull request is open: ');
+  const done = await desk.propose(slug), said = line('p', done.finish ? 'The post is on GitHub. One press there opens the pull request: ' : done.again ? 'The open pull request has your new version: ' : 'Look at it, and merge it, on GitHub: ');
   said.append(link(done.address, done.finish ? 'Create the pull request' : `Pull request ${done.number}`), '.');
   await refresh(); await open(slug); show(done.finish ? 'One press left' : done.again ? 'Added' : 'Pull request open', [said, line('p', 'GitHub builds a copy of the site with this post, so you can look before you merge it.'), ...(desk.latest ? [line('p', 'After you merge it, press Get latest here, so this computer has it too.')] : [])]);
 }

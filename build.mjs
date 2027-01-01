@@ -13,7 +13,7 @@ for (const name of ['home.css', 'home.js', 'img']) cpSync(join(root, 'home', nam
 try {
   const posts = buildBlog(out);
   writeFileSync(join(out, 'index.html'), home(posts));
-  tryPage(out); // temporary: the form against a made-up GitHub, to look at it in a browser
+  tryLocal(out); tryPage(out); // temporary: the form against a made-up GitHub, to look at it in a browser
   console.log(`The site is built: the home page and ${posts.length} posts.`);
 } catch (error) { console.error(error.message); process.exit(1); }
 
@@ -32,4 +32,17 @@ export const options = { here: 'https://erluxman.dev', key, net: (a, m) => (a.st
   for (const slug of ['unbricking-android-with-mac-and-linux', 'change-notifier']) { mkdirSync(join(b, 'try'), { recursive: true }); cpSync(join(root, 'blog', 'posts', slug + '.md'), join(b, 'try', slug + '.txt')); }
   writeFileSync(join(b, 'editor', 'try-editor.js'), get('editor/editor.js').replace('.connect();', ".connect((await import('./try-options.js')).options);"));
   writeFileSync(join(b, 'try', 'index.html'), get('write/index.html').replace('/blog/editor/editor.js', '/blog/editor/try-editor.js'));
+}
+
+function tryLocal(out) {
+  const b = join(out, 'blog'), get = (f) => readFileSync(join(b, f), 'utf8');
+  cpSync(join(root, 'blog', 'editor', 'desk-local.js'), join(b, 'editor', 'desk-local.js')); mkdirSync(join(b, 'try-local'), { recursive: true });
+  const src = readFileSync(join(root, 'blog', 'posts', 'change-notifier.md'), 'utf8');
+  writeFileSync(join(b, 'editor', 'try-local.js'), `const real = window.fetch, src = ${JSON.stringify(src)}; let n = 1;
+window.fetch = async (a, m) => { if (!String(a).startsWith('/api/')) return real(a, m); const act = String(a).slice(5).split('?')[0];
+  const shelf = await (await real('/blog/write/shelf.json')).json(), q = new URLSearchParams(String(a).split('?')[1]);
+  return Response.json({ shelf, post: { source: src, version: '1' }, picture: {}, share: {}, latest: { news: true }, plan: { trouble: [], changed: ['blog/posts/change-notifier.md'], waiting: [], address: 'https://erluxman.dev/blog/change-notifier/' },
+    proposal: { trouble: [], changed: ['blog/posts/change-notifier.md'], into: 'drawings', pull: null }, propose: { address: 'https://github.com/erluxman/erluxman.dev/compare/drawings...post/change-notifier', finish: true } }[act] ?? { version: String(++n), trouble: [] }); };
+import('./editor.js');`);
+  writeFileSync(join(b, 'try-local', 'index.html'), get('write/index.html').replace('/blog/editor/editor.js', '/blog/editor/try-local.js').replace('name="desk" content="site"', 'name="desk" content="computer"'));
 }
