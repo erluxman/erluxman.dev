@@ -10,7 +10,7 @@ export function buildBlog(into) {
   if (trouble.length) throw new Error(`The blog was not built.\n${trouble.join('\n')}`);
 
   const write = (path, html) => { mkdirSync(join(out, path), { recursive: true }); writeFileSync(join(out, path, 'index.html'), html); };
-  for (const name of ['assets', 'covers', 'media', 'blog.css', 'blog.js', 'motion.css', 'motion.js', 'engine/rubber-md.css', 'art/art.css']) cpSync(join(here, name), join(out, name), { recursive: true });
+  for (const name of ['assets', 'covers', 'media', 'feel.css', 'blog.css', 'blog.js', 'motion.css', 'motion.js', 'engine/rubber-md.css', 'art/art.css']) cpSync(join(here, name), join(out, name), { recursive: true });
   write('.', page(front(posts, art), { description: SITE.lead, path: '/blog/', head: TO_FORM }));
   for (const p of posts) write(p.slug, page(article(p.slug, p.source, { posts, sizes, covers: art }), { title: p.title, description: p.description, path: `/blog/${p.slug}/`, image: coverImage(p, art, sizes), kind: 'article' }));
 

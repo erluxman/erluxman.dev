@@ -8,7 +8,7 @@ import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { frontMatter } from '../engine/rubber-md.js';
-import { home } from '../../home/home.mjs';
+import { home, work } from '../../home/home.mjs';
 import { live, PICTURE, SLUG } from '../check.js';
 import { article, front, page, shareName, SITE, TO_FORM } from '../pages.js';
 import { check, covers, here, library, pictures, postFile, published } from '../library.mjs';
@@ -200,6 +200,7 @@ export function start(port = Number(process.env.PORT) || 4321) {
       }
       if (req.method !== 'GET') throw new Stop('No such thing here.', 404);
       if (path === '/') return send(200, 'text/html', home(published(library())));
+      if (path === '/work' || path === '/work/') return send(200, 'text/html', work());
       if (path === '/blogs' || path.startsWith('/blogs/')) { res.writeHead(302, { location: `/blog/${path.slice(7).replace(/^\/+/, '')}${url.search}` }); return res.end(); }
       if (path === '/blog/write/' || path === '/blog/write') return send(200, 'text/html', readFileSync(join(desk, 'index.html'), 'utf8').replace('<meta name="desk" content="site">', '<meta name="desk" content="computer">'));
       if (path === '/blog/editor/look/') return send(200, 'text/html', readFileSync(join(desk, 'look', 'index.html')));

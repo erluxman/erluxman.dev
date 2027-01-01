@@ -1,0 +1,14 @@
+/* How high the rubber stands and how much it moves, for the whole site: home, projects, blog and form.
+   Change a line here and every page follows. In brackets: the values before the calmer version of January 2027.
+   Only the shadows inside drawings that are picture files (home/img, blog/covers) stay, because they are part of the picture. */
+:root{
+  --lift:.667;          /* height: side wall, bevel and shadow together (1). 0 is flat */
+  --breath:2.25px;      /* how far a settled drawing floats up and down (9px) */
+  --breath-time:3.4s;   /* how long one float takes (3.4s) */
+  --arrive-side:37.5px; /* how far a card comes in from the left or the right (150px), less on a narrow screen */
+  --arrive-up:17.5px;   /* how far it rises while it comes in (70px) */
+  --arrive-turn:1.25deg;/* how much it turns (5deg) */
+  --arrive-size:.98;    /* the size it starts at (.92) */
+  --arrive-time:.95s;   /* how long it takes (.95s) */
+  --tilt:11deg;         /* how far a drawing leans toward the mouse (11deg) */
+}

@@ -97,6 +97,7 @@ Everything else in normal markdown works as you expect. HTML in a post is shown 
 - `art/` holds the drawings. Each one in `drawings.js` is a list of fields, which the dialog shows, and a function that draws them from the parts in `kit.js`. `icons.js` holds the icons.
 - `covers.json` names the finished pictures of the first seven drawings. They show until a value is changed.
 - `pages.js` and `blog.css` draw the front page and what stands around a post.
+- `feel.css` holds how high the rubber stands and how much things move, one line each, for the home page, the projects, the blog and the form.
 - `motion.js` and `motion.css` make the cards slide in and move the buddy by the mouse. Its keys are A for the top, S for the bottom, D for hiring, and Esc to send it away.
 - `check.js` says what a post needs before it can go out.
 - `build.mjs` writes the blog and the form to `dist/blog`. `pnpm build` runs it, and stops if a post has no title or date, or a picture is missing.

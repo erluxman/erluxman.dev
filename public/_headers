@@ -14,3 +14,13 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
+
+# Pictures and fonts carry a fingerprint in their address (finish.mjs), so browsers may keep them.
+/home/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/blog/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/blog/covers/*
+  Cache-Control: public, max-age=31536000, immutable
+/blog/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

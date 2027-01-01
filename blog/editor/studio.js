@@ -86,7 +86,7 @@ export function chooseCover({ shelf, title, top, edit: straight }) {
 const asData = async (url) => { const blob = await (await fetch(url)).blob(); return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); }); };
 let looks;
 async function look() {
-  const all = (await Promise.all(['engine/rubber-md.css', 'blog.css', 'art/art.css'].map(async (f) => (await fetch(`/blog/${f}`)).text()))).join('\n'), urls = [...new Set([...all.matchAll(/url\((\/blog\/[^)]+)\)/g)].map((m) => m[1]))];
+  const all = (await Promise.all(['feel.css', 'engine/rubber-md.css', 'blog.css', 'art/art.css'].map(async (f) => (await fetch(`/blog/${f}`)).text()))).join('\n'), urls = [...new Set([...all.matchAll(/url\((\/blog\/[^)]+)\)/g)].map((m) => m[1]))];
   const data = await Promise.all(urls.map(asData)); return urls.reduce((css, url, i) => css.replaceAll(`url(${url})`, `url(${data[i]})`), all);
 }
 export async function sharePicture(top) {

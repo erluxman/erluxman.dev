@@ -22,11 +22,14 @@ the blog at http://localhost:4321/blog/ and a new post at http://localhost:4321/
 What the page says stands at the top of [`home/home.mjs`](home/home.mjs): your numbers, apps and reviews.
 A line left empty is left off the page. Fill in these when you have them, and restart the command above to see them:
 
-- `CONTACT`: your email or booking link. It becomes a button in the last card.
+- `EMAIL` and `PHONE`: how people reach you. Write them backwards, so that simple address collectors don't find them.
+- `screen` of an app: a real screen of it in `home/img/`, and where it comes from.
 - `mine` of an app: what you built in it.
 - `by` and `photo` of a review: the client's name and picture (a square one, in `home/img/`).
 
+The home page shows the strongest work, and http://localhost:4321/work/ shows every project.
 The drawings are in `home/img/`, and the words on them in `home/drawings.json`.
+A drawing has a small copy for phones, `<name>-s.webp`, 640 pixels wide.
 
 ## Write a post
 

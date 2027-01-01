@@ -1,21 +1,24 @@
 // What moves on the page: cards that slide into place as you scroll, drawings that float and tilt, and the rubber buddy that follows the mouse.
 // Buddy's keys: A goes to the top, S to the bottom, D opens the hiring page, Esc sends it away or calls it back.
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+// how far and how long things move stands in feel.css; times come out in milliseconds
+const style = getComputedStyle(document.documentElement);
+const feel = (name) => { const value = style.getPropertyValue(`--${name}`).trim(); return (parseFloat(value) || 0) * (/\ds$/.test(value) ? 1000 : 1); };
 
 /* ---------- cards slide into place ---------- */
 // a spring that overshoots once and settles, as a CSS easing
 const points = Array.from({ length: 33 }, (_, n) => { const t = n / 32; return n === 32 ? 1 : +(1 - Math.exp(-6.2 * t) * Math.cos(8.6 * t)).toFixed(3); });
 const spring = CSS.supports('transition-timing-function', `linear(${points.join()})`) ? `linear(${points.join()})` : 'cubic-bezier(.2,1.4,.4,1)';
 const MOVES = '.R, .art';
-let eye;
+let eye, rest;
 
 function arrive(el, order) {
   el.classList.remove('wait');
   const box = el.getBoundingClientRect(), wide = innerWidth, middle = box.left + box.width / 2 - wide / 2;
   // side by side cards come from their own side, a card across the page comes from the left and the right in turn
-  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = Math.min(150, wide * 0.16);
-  el.animate([{ opacity: 0, translate: `${side * far}px 70px`, rotate: `${side * 5}deg`, scale: '.92' }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 950, delay: order * 80, easing: spring, fill: 'backwards' });
-  el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: 700, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
+  const side = Math.abs(middle) > box.width * 0.2 ? Math.sign(middle) : Number(el.dataset.side), far = feel('arrive-side') * Math.min(1, wide / 940), time = feel('arrive-time');
+  el.animate([{ opacity: 0, translate: `${side * far}px ${feel('arrive-up')}px`, rotate: `${side * feel('arrive-turn')}deg`, scale: feel('arrive-size') }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: '0 0', rotate: '0deg', scale: '1' }], { duration: time, delay: order * 80, easing: spring, fill: 'backwards' });
+  el.querySelectorAll('.bead').forEach((bead, n) => bead.animate([{ scale: '.3' }, { scale: '1' }], { duration: time * 0.74, delay: order * 80 + 180 + n * 40, easing: spring, fill: 'backwards' }));
   el.querySelectorAll('[data-count]').forEach(count);
 }
 /* numbers run up to their value: <b data-count>11,600+</b> */
@@ -32,6 +35,9 @@ function count(el) {
 /* call it again after new cards are put in "root" */
 export function slideIn(root = document) {
   if (calm.matches || !('IntersectionObserver' in window)) return;
+  // a drawing out of sight rests, so a weak phone only moves what you see
+  rest ??= new IntersectionObserver((seen) => seen.forEach((s) => s.target.classList.toggle('far', !s.isIntersecting)), { rootMargin: '80px' });
+  root.querySelectorAll('.art').forEach((el) => rest.observe(el));
   eye ??= new IntersectionObserver((seen) => {
     seen.filter((s) => s.isIntersecting).forEach((s, n) => { eye.unobserve(s.target); arrive(s.target, Math.min(n, 5)); });
   }, { rootMargin: '0px 0px -7% 0px' });
@@ -49,6 +55,7 @@ export function slideIn(root = document) {
 const TILTS = '.art, .tile, .photo, .step, .say, .rev, .key';
 export function tilt() {
   if (calm.matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const most = feel('tilt');
   let held;
   const drop = () => { held?.style.removeProperty('transform'); held = null; };
   addEventListener('pointermove', (event) => {
@@ -56,7 +63,7 @@ export function tilt() {
     if (el !== held) { drop(); held = el; el?.classList.add('tilts'); }
     if (!el) return;
     const box = el.getBoundingClientRect(), x = (event.clientX - box.left) / box.width - 0.5, y = (event.clientY - box.top) / box.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 11).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg)`;
+    el.style.transform = `perspective(900px) rotateX(${(-y * most).toFixed(2)}deg) rotateY(${(x * most).toFixed(2)}deg)`;
   }, { passive: true });
   addEventListener('pointerdown', drop, { passive: true });
   document.documentElement.addEventListener('mouseleave', drop);
@@ -75,15 +82,16 @@ export async function takeOff(scene, plane) {
       { transform: 'translate(-31%,46%) rotate(-38deg) scale(.4)', opacity: 0 }, { opacity: 1, offset: 0.08 },
       { transform: 'translate(-13%,15%) rotate(-16deg) scale(.8)', offset: 0.55 }, { transform: 'translate(2%,-3%) rotate(3deg) scale(1.03)', offset: 0.86 }, { transform: 'none' },
     ], { duration: 2200, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'backwards' }).finished.then(() => {
-      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: '6px -12px', rotate: '1.6deg' }], { duration: 2600, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
+      const breath = feel('breath');
+      hover = plane.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `${breath * 0.67}px ${breath * -1.33}px`, rotate: `${breath * 0.18}deg` }], { duration: feel('breath-time') * 0.76, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
     }, () => {});
   };
-  new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) flew = false; fly(); }, { threshold: [0, 0.35] }).observe(scene);
+  new IntersectionObserver(([seen]) => { inView = seen.intersectionRatio >= 0.35; if (!seen.isIntersecting) { flew = false; hover?.pause(); } else hover?.play(); fly(); }, { threshold: [0, 0.35] }).observe(scene);
   document.addEventListener('visibilitychange', fly);
 }
 
 /* ---------- the buddy ---------- */
-const UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
+const MAIL = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/>', UP = '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>', DOWN = '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>';
 const svg = (path) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 const go = (top) => scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
 const bottom = () => document.documentElement.scrollHeight - innerHeight;
@@ -97,8 +105,8 @@ export function buddy({ hire }) {
 
   // fingers have no pointer to follow, so they get two buttons that stay put
   const lifts = document.createElement('div'); lifts.className = 'lifts';
-  lifts.innerHTML = `<button type="button" class="R white" aria-label="Go to the top">${svg(UP)}</button><button type="button" class="R orange" aria-label="Go to the bottom">${svg(DOWN)}</button>`;
-  lifts.firstChild.onclick = () => go(0); lifts.lastChild.onclick = () => go(bottom());
+  lifts.innerHTML = `<button type="button" class="R white" aria-label="Go to the top">${svg(UP)}</button><button type="button" class="R orange" aria-label="Go to the bottom">${svg(DOWN)}</button><a class="R dark" href="/#contact" aria-label="Contact me">${svg(MAIL)}</a>`;
+  lifts.children[0].onclick = () => go(0); lifts.children[1].onclick = () => go(bottom());
 
   const pet = document.createElement('div'); pet.className = 'buddy'; pet.setAttribute('aria-hidden', 'true');
   pet.innerHTML = `<div class="body"><i class="tip up"></i><i class="tip down"></i><div class="R orange face"><i class="eye"><b></b></i><i class="eye"><b></b></i></div></div>

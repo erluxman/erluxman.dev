@@ -21,7 +21,7 @@
  },
  "skill-router": {
   "alt": "A film strip replays what an AI agent did, step by step. Below, a skill that helped is kept and one that did not is cut.",
-  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"316\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Earned</text><text x=\"316\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">its place</text><text x=\"856\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">Dead weight,</text><text x=\"856\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">cut it</text></svg>"
+  "words": "<svg class=\"w\" viewBox=\"0 0 1200 900\" aria-hidden=\"true\"><text x=\"316\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">It helped,</text><text x=\"316\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">keep it</text><text x=\"856\" y=\"720\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">No use,</text><text x=\"856\" y=\"770\" font-size=\"42\" font-weight=\"600\" fill=\"#0b090a\" text-anchor=\"start\">cut it</text></svg>"
  },
  "awesome-flutter-tips": {
   "alt": "A hundred small tiles for a hundred tips, beside a large yellow star tile with 2,925 stars.",

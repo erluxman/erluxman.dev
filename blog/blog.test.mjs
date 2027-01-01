@@ -195,3 +195,39 @@ test('on the site a changed post keeps its letters, and a try that stopped halfw
   gh.broken = false; const done = await desk.propose('old'); assert.equal(done.number, 9); assert.equal(gh.pulls[0].title, 'Changed post: Old'); await assert.rejects(desk.propose('old'), /nothing new/);
   const late = onTheSite(); await late.desk.shelf(); late.key.set(KEY); const was = await late.desk.post('old'); await late.desk.keep('old', was.source.replace('words', 'mine'), was.version); await late.hub.write('main', 'blog/posts/old.md', 'theirs'); await assert.rejects(late.desk.propose('old'), /changed on GitHub since/); assert.deepEqual([...late.hub.refs.keys()], ['main']);
 });
+test('every page has a picture to show beside a link, and the picture is there', () => {
+  const root = join(here, '..'), site = join(root, 'dist');
+  execFileSync('node', ['build.mjs'], { cwd: root, stdio: 'pipe' });
+  const pages = ['', 'blog', ...readdirSync(join(here, 'posts')).map((f) => join('blog', f.replace(/\.md$/, '')))].filter((p) => existsSync(join(site, p, 'index.html')));
+  assert.ok(pages.length > 20);
+  for (const p of [...pages, 'work']) { const [, image] = readFileSync(join(site, p, 'index.html'), 'utf8').match(/property="og:image" content="https:\/\/erluxman\.dev([^"]+)"/) ?? []; assert.ok(image && existsSync(join(site, image)), `${p || 'home'}: ${image}`); }
+});
+test('a finished page carries its styles, and its pictures and fonts have a fingerprint and are there', () => {
+  const site = join(here, '..', 'dist');
+  for (const p of ['', 'work', 'blog', 'blog/change-notifier']) {
+    const html = readFileSync(join(site, p, 'index.html'), 'utf8');
+    assert.ok(!html.includes('rel="stylesheet"') && html.includes('<style>'), p);
+    const files = [...html.matchAll(/(?<!erluxman\.dev)(\/(?:home\/img|blog\/(?:assets|covers|media))\/[\w.-]+)(\?v=[0-9a-f]{8})?/g)];
+    assert.ok(files.length > 5); for (const [, file, mark] of files) assert.ok(mark && existsSync(join(site, file)), `${p}: ${file}`);
+  }
+});
+test('the email address and the phone number stand on the page only as codes', () => {
+  const html = readFileSync(join(here, '..', 'dist', 'index.html'), 'utf8');
+  assert.ok(html.includes('href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;')); assert.ok(!/mailto:|tel:|\w@\w+\.\w/.test(html));
+});
+test('search engines get a list of every page, and the list is right', () => {
+  const site = join(here, '..', 'dist'), list = [...readFileSync(join(site, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/erluxman\.dev([^<]+)</g)].map(([, path]) => path);
+  assert.ok(list.length > 20 && list.includes('/work/')); for (const path of list) assert.ok(existsSync(join(site, path, 'index.html')), path);
+  assert.match(readFileSync(join(site, 'robots.txt'), 'utf8'), /^User-agent: \*\nAllow: \/\n/);
+});
+test('height and motion are set in one file, and every page reads it', () => {
+  const read = (f) => readFileSync(join(here, f), 'utf8'), feel = read('feel.css'), css = read('engine/rubber-md.css') + read('art/art.css'), motion = read('motion.js') + read('motion.css');
+  assert.equal(css.split('var(--k)').length, 2); assert.ok(css.split('var(--e)').length > 300); // no color keeps a height of its own
+  const all = css + read('blog.css') + read('editor/editor.css') + read('motion.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8');
+  for (const [, shadow] of all.matchAll(/box-shadow:([^;}]+)/g)) assert.ok(/var\(--(e|lift)\)/.test(shadow) || /^0 0 0 |^none/.test(shadow), shadow); // only plain outlines have a size of their own
+  const names = [...feel.matchAll(/--([a-z-]+):/g)].map((m) => m[1]); assert.equal(names.length, 9); for (const name of names) assert.ok(css.includes(`var(--${name}`) || motion.includes(`feel('${name}')`) || motion.includes(`var(--${name})`), name);
+  const site = join(here, '..', 'dist'), set = /--lift:([\d.]+)/, value = feel.match(set)[1];
+  for (const page of ['index.html', 'work/index.html', 'blog/index.html', 'blog/week-10-100-days-of-flutter/index.html']) assert.equal(readFileSync(join(site, page), 'utf8').match(set)?.[1], value, page);
+  for (const page of ['blog/write/index.html', 'blog/editor/look/index.html']) assert.match(readFileSync(join(site, page), 'utf8'), /\/blog\/feel\.css/); assert.ok(existsSync(join(site, 'blog', 'feel.css')));
+  assert.ok(!/--(lift|breath|arrive)[a-z-]*:/.test(css + motion + read('blog.css') + read('editor/editor.css') + readFileSync(join(here, '..', 'home', 'home.css'), 'utf8')));
+});
