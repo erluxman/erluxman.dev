@@ -1,4 +1,4 @@
-/* The home page. The rubber itself is in blog/engine/rubber-md.css, and the slide-in and the buddy in blog/motion.css */
+/* The home page. The rubber itself is in blog/engine/rubber-md.css, and the slide-in and the robot in blog/motion.css */
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(/blog/assets/poppins-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/blog/assets/poppins-latin-600-normal.woff2) format("woff2")}
 :root{--ground:#f9f1ec;--ink:#0b090a;--soft:#5a4636;--line:#d8bfa6}
